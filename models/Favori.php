@@ -3,7 +3,7 @@ class Favori
 {
     private $db;
 
-    public function _construct()
+    public function __construct()
     {
         $this -> db = Database::getInstance();
     }

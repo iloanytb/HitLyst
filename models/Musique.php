@@ -9,7 +9,7 @@ class Musique
         }
         public function getAllMusics()
         {
-                $connexion = $this->db->getConnexion();
+                $connexion = $this->db->getConnection();
                 $req = "SELECT * FROM musique";
                 $cmd = $connexion->prepare($req);
                 $cmd->execute();
@@ -17,7 +17,7 @@ class Musique
         }
         public function getMusicById($id)
         {
-                $connexion = $this->db->getConnexion();
+                $connexion = $this->db->getConnection();
                 $req = "SELECT * FROM musique WHERE id = :id";
                 $cmd = $connexion->prepare($req);
                 $cmd->bindParam(':id', $id, PDO::PARAM_INT);

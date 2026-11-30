@@ -3,13 +3,13 @@ class Classement
 {
     private $db;
 
-    public function _construct()
+    public function __construct()
     {
         $this -> db = Database::getInstance();
     }
     public function getAllClassements()
     {
-        $connexion = $this->db->getConnexion();
+        $connexion = $this->db->getConnection();
         $req = "SELECT * FROM classement";
         $cmd = $connexion->prepare($req);
         $cmd->execute();
@@ -17,7 +17,7 @@ class Classement
     }
     public function getClassementById($id)
     {
-        $connexion = $this->db->getConnexion();
+        $connexion = $this->db->getConnection();
         $req = "SELECT * FROM classement WHERE id = :id";
         $cmd = $connexion->prepare($req);
         $cmd->bindParam(':id', $id, PDO::PARAM_INT);

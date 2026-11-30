@@ -3,13 +3,13 @@ class Genre
 {
     private $db;
 
-    public function _construct()
+    public function __construct()
     {
         $this -> db = Database::getInstance();
     }
     public function getAllGenres()
     {
-        $connexion = $this->db->getConnexion();
+        $connexion = $this->db->getConnection();
         $req = "SELECT * FROM genre";
         $cmd = $connexion->prepare($req);
         $cmd->execute();
@@ -17,7 +17,7 @@ class Genre
     }
     public function getGenreById($id)
     {
-        $connexion = $this->db->getConnexion();
+        $connexion = $this->db->getConnection();
         $req = "SELECT * FROM genre WHERE id = :id";
         $cmd = $connexion->prepare($req);
         $cmd->bindParam(':id', $id, PDO::PARAM_INT);
@@ -26,7 +26,7 @@ class Genre
     }
     public function getGenreByNom($nom)
     {
-        $connexion = $this->db->getConnexion();
+        $connexion = $this->db->getConnection();
         $req = "SELECT * FROM genre WHERE nom = :nom";
         $cmd = $connexion->prepare($req);
         $cmd->bindParam(':nom', $nom, PDO::PARAM_STR);

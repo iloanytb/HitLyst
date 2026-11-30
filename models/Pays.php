@@ -3,13 +3,13 @@ class Pays
 {
     private $db;
 
-    public function _construct()
+    public function __construct()
     {
         $this -> db = Database::getInstance();
     }
     public function getAllPays()
     {
-        $connexion = $this->db->getConnexion();
+        $connexion = $this->db->getConnection();
         $req = "SELECT * FROM pays";
         $cmd = $connexion->prepare($req);
         $cmd->execute();
@@ -17,7 +17,7 @@ class Pays
     }
     public function getPaysById($id)
     {
-        $connexion = $this->db->getConnexion();
+        $connexion = $this->db->getConnection();
         $req = "SELECT * FROM pays WHERE id = :id";
         $cmd = $connexion->prepare($req);
         $cmd->bindParam(':id', $id, PDO::PARAM_INT);

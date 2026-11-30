@@ -9,7 +9,7 @@ class Utilisateur
         }
         public function getAllUsers()
         {
-                $connexion = $this->db->getConnexion();
+                $connexion = $this->db->getConnection();
                 $req = "SELECT * FROM utilisateur";
                 $cmd = $connexion->prepare($req);
                 $cmd->execute();
@@ -17,7 +17,7 @@ class Utilisateur
         }
         public function getUserById($id)
         {
-                $connexion = $this->db->getConnexion();
+                $connexion = $this->db->getConnection();
                 $req = "SELECT * FROM utilisateur WHERE id = :id";
                 $cmd = $connexion->prepare($req);
                 $cmd->bindParam(':id', $id, PDO::PARAM_INT);
@@ -26,7 +26,7 @@ class Utilisateur
         }
         public function createUser($nom, $email, $mot_de_passe)
         {
-                $connexion = $this->db->getConnexion();
+                $connexion = $this->db->getConnection();
                 $req = "INSERT INTO utilisateur (nom, email, mot_de_passe) VALUES (:nom, :email, :mot_de_passe)";
                 $cmd = $connexion->prepare($req);
                 $cmd->bindParam(':nom', $nom);
@@ -36,7 +36,7 @@ class Utilisateur
         }
         public function updateUser($nom,$email, $mot_de_passe, $id)
         {
-                $connexion = $this->db->getConnexion();
+                $connexion = $this->db->getConnection();
                 $req = "UPDATE utilisateur SET nom = :nom, email = :email, mot_de_passe = :mot_de_passe WHERE id = :id";
                 $cmd = $connexion->prepare($req);
                 $cmd->bindParam(':nom', $nom);
@@ -47,7 +47,7 @@ class Utilisateur
         }
         public function deleteUser($id)
         {
-                $connexion = $this->db->getConnexion();
+                $connexion = $this->db->getConnection();
                 $req = "DELETE FROM utilisateur WHERE id = :id";
                 $cmd = $connexion->prepare($req);
                 $cmd->bindParam(':id', $id, PDO::PARAM_INT);

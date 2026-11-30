@@ -4,13 +4,13 @@ class Album
     private $db;
 
 
-    public function _construct()
+    public function __construct()
     {
         $this -> db = Database::getInstance();
     }
     public function getAllAlbums()
     {
-        $connexion = $this ->db ->getConnexion();
+        $connexion = $this ->db ->getConnection();
         $req = "SELECT* FROM album";
         $cmd = $connexion ->prepare($req);
         $cmd ->execute();
@@ -18,7 +18,7 @@ class Album
     }
     public function getAlbumById($id)
     {
-        $connexion = $this ->db ->getConnexion();
+        $connexion = $this ->db ->getConnection();
         $req = "SELECT * FROM album WHERE id=:id";
         $cmd = $connexion->prepare($req);
         $cmd->bindParam(':id', $id, PDO::PARAM_INT);
@@ -27,7 +27,7 @@ class Album
     }
     public function getAlbumByNom($nom)
     {
-        $connexion = $this ->db ->getConnexion();
+        $connexion = $this ->db ->getConnection();
         $req = "SELECT * FROM album WHERE nom=:nom";
         $cmd = $connexion->prepare($req);
         $cmd->bindParam(':nom', $nom, PDO::PARAM_STR);
@@ -36,7 +36,7 @@ class Album
     }
     public function getAlbumByDateSortie($date_sortie)
     {
-        $connexion = $this ->db ->getConnexion();
+        $connexion = $this ->db ->getConnection();
         $req = "SELECT * FROM album WHERE date_sortie=:date_sortie";
         $cmd = $connexion->prepare($req);
         $cmd->bindParam(':date_sortie', $date_sortie, PDO::PARAM_STR);
@@ -45,7 +45,7 @@ class Album
     }
     public function getAlbumByArtisteId($artiste_id)
     {
-        $connexion = $this ->db ->getConnexion();
+        $connexion = $this ->db ->getConnection();
         $req = "SELECT * FROM album WHERE artiste_id=:artiste_id";
         $cmd = $connexion->prepare($req);
         $cmd->bindParam(':artiste_id', $artiste_id, PDO::PARAM_INT);
