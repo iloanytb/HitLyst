@@ -35,7 +35,7 @@ class MusiqueController
 class MusiqueController
 {
     public function index()
-    {
+    {       
         echo "Bienvenue sur la page de musique !";
     }
     public function getAllMusique()
