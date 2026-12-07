@@ -1,0 +1,2875 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <title>HitLyst — Top 50 Monde & Top 10 par Pays (Depuis leur sortie)</title>
+  <!-- Filtrage propre des avertissements CDN en production -->
+  <script>
+    (function(){
+      var _w = console.warn;
+      console.warn = function() {
+        if (arguments[0] && typeof arguments[0] === 'string' && arguments[0].indexOf('cdn.tailwindcss.com') !== -1) return;
+        _w.apply(console, arguments);
+      };
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            hitlyst: {
+              bg: '#0b0f19', surface: '#131a2b', card: '#161e31',
+              cardHover: '#1a2338', border: '#222d47',
+              violet: '#8b5cf6', blue: '#3b82f6', magenta: '#ec4899', coral: '#f97316',
+              muted: '#94a3b8', subtle: '#64748b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0f19;
+      background-image: radial-gradient(circle at 12% 0%, rgba(139,92,246,0.16) 0%, rgba(236,72,153,0.09) 28%, transparent 58%);
+      color: #fff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { background: #222d47; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
+    .hitlyst-gradient-text {
+      background: linear-gradient(135deg, #a78bfa 0%, #3b82f6 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hitlyst-gradient-bg {
+      background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #ec4899 100%);
+    }
+    .hitlyst-play-btn {
+      background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+    }
+    .podium-first-card {
+      background: linear-gradient(135deg, rgba(139,92,246,0.2) 0%, rgba(59,130,246,0.18) 50%, rgba(236,72,153,0.18) 100%);
+      border-color: rgba(139,92,246,0.55);
+    }
+    @keyframes eqBar { 0%,100%{height:3px} 50%{height:14px} }
+    .eq-bar-1 { animation: eqBar 0.8s ease-in-out infinite; }
+    .eq-bar-2 { animation: eqBar 0.8s ease-in-out infinite 0.2s; }
+    .eq-bar-3 { animation: eqBar 0.8s ease-in-out infinite 0.4s; }
+    .spin { animation: spin 1s linear infinite; }
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#0b0f19] text-white">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-[#0b0f19]/90 backdrop-blur-xl border-b border-[#222d47]">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Logo HitLyst -->
+      <button onclick="resetToWorld()" class="flex items-center gap-3 group focus:outline-none text-left" title="HitLyst Accueil">
+        <svg class="h-8 sm:h-9 w-auto" viewBox="0 0 170 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hBH" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
+            <linearGradient id="hGH" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
+          </defs>
+          <path d="M128 36V13H122.5L131.5 3L140.5 13H135V36H128Z" fill="url(#hBH)"/>
+          <path d="M141 11C154.5 11 165.5 21.5 166 34.8L157.5 33.2C156.8 25.5 150 19.5 141 19.5V11Z" fill="url(#hBH)"/>
+          <path d="M141 22.5C148 22.5 153.5 27.5 154.2 33.5L149 32.5C148.3 29.2 145 26.8 141 26.8V22.5Z" fill="url(#hBH)"/>
+          <circle cx="144.5" cy="31" r="3" fill="url(#hBH)"/>
+          <text x="4" y="61" font-family="Inter, sans-serif" font-weight="800" font-size="42" letter-spacing="-1.5" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.2" paint-order="stroke">Hit</text>
+          <text x="66" y="61" font-family="Inter, sans-serif" font-weight="800" font-size="42" letter-spacing="-1.5" fill="url(#hGH)">Lyst</text>
+        </svg>
+        <span class="text-[9px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full hitlyst-gradient-bg text-white shadow-sm shadow-[#8b5cf6]/30">TOP 50 & TOP 10</span>
+      </button>
+
+      <!-- Nav Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-[13px] font-medium">
+        <button id="nav-classement" onclick="switchTab('classement')" class="text-white relative py-5 transition font-semibold">
+          Classement
+          <span id="nav-indicator-classement" class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#8b5cf6] rounded-full"></span>
+        </button>
+        <button id="nav-favoris" onclick="switchTab('favoris')" class="text-slate-400 hover:text-white relative py-5 transition flex items-center gap-1.5">
+          <span>Favoris</span>
+          <span id="navFavBadge" class="hidden min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center rounded-full text-[10px] bg-red-500 text-white font-bold shadow-sm shadow-red-500/40">0</span>
+          <span id="nav-indicator-favoris" class="hidden absolute bottom-0 left-0 right-0 h-[2px] bg-[#ec4899] rounded-full"></span>
+        </button>
+        <button id="nav-decouvertes" onclick="switchTab('decouvertes')" class="text-slate-400 hover:text-white relative py-5 transition">
+          Pays (Top 10)
+          <span id="nav-indicator-decouvertes" class="hidden absolute bottom-0 left-0 right-0 h-[2px] bg-[#8b5cf6] rounded-full"></span>
+        </button>
+        <button id="nav-apropos" onclick="switchTab('apropos')" class="text-slate-400 hover:text-white relative py-5 transition">
+          À propos
+          <span id="nav-indicator-apropos" class="hidden absolute bottom-0 left-0 right-0 h-[2px] bg-[#8b5cf6] rounded-full"></span>
+        </button>
+      </nav>
+
+      <!-- Right: API status + Search + Compte -->
+      <div class="flex items-center gap-2">
+        <button onclick="switchTab('apropos')" id="apiStatusBtn"
+          class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#8b5cf6]/10 hover:bg-[#8b5cf6]/20 border border-[#8b5cf6]/30 text-xs font-medium shrink-0 transition"
+          title="APIs publiques iTunes & Deezer connectées (aucune clé requise).">
+          <span class="w-2 h-2 rounded-full bg-[#a78bfa]"></span>
+          <span id="apiStatusLabel" class="text-[#c4b5fd] font-medium">API Deezer & iTunes</span>
+        </button>
+
+        <!-- Search -->
+        <div class="relative w-36 sm:w-52">
+          <svg class="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="searchInput" type="text" placeholder="Titre, artiste, album..." oninput="handleSearch(this.value)"
+            class="w-full bg-[#131a2b] hover:bg-[#1a2338] focus:bg-[#1a2338] text-xs text-white placeholder-slate-500 pl-8 pr-7 py-2 rounded-full border border-[#222d47] focus:border-[#8b5cf6]/60 focus:outline-none transition" />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white text-xs p-1" title="Effacer">✕</button>
+        </div>
+
+        <!-- Bouton Compte / Connexion -->
+        <button id="authHeaderBtn" onclick="handleAuthHeaderClick()"
+          class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#131a2b] hover:bg-[#1a2338] border border-[#222d47] hover:border-[#8b5cf6]/50 text-xs font-semibold text-white transition shrink-0"
+          title="Espace Compte & RGPD">
+          <span id="authHeaderAvatar" class="w-5 h-5 rounded-full bg-[#8b5cf6]/25 text-[#c4b5fd] flex items-center justify-center text-[10px] font-bold">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <span id="authHeaderLabel" class="hidden sm:inline">Connexion</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav -->
+    <div class="flex md:hidden border-t border-[#222d47] px-4 py-2 justify-around text-xs font-medium bg-[#0b0f19]">
+      <button onclick="switchTab('classement')" id="m-nav-classement" class="text-[#a78bfa] font-semibold py-1">Classement</button>
+      <button onclick="switchTab('favoris')" id="m-nav-favoris" class="text-slate-400 py-1 flex items-center gap-1">
+        <span>Favoris</span>
+        <span id="mNavFavBadge" class="hidden min-w-[16px] h-[16px] px-1 inline-flex items-center justify-center rounded-full text-[9px] bg-red-500 text-white font-bold">0</span>
+      </button>
+      <button onclick="switchTab('decouvertes')" id="m-nav-decouvertes" class="text-slate-400 py-1">Pays</button>
+      <button onclick="switchTab('apropos')" id="m-nav-apropos" class="text-slate-400 py-1">À propos</button>
+      <button onclick="handleAuthHeaderClick()" id="m-nav-compte" class="text-slate-400 py-1">Compte</button>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW: CLASSEMENT ==================== -->
+  <main id="view-classement" class="flex-1 max-w-[1180px] w-full mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-24">
+
+    <!-- HERO -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-[#222d47]">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#a78bfa] inline-block font-mono">CLASSEMENTS HISTORIQUES · DEPUIS LEUR SORTIE</p>
+          <span class="text-[9px] font-semibold uppercase px-2 py-0.5 rounded-full bg-[#8b5cf6]/15 text-[#c4b5fd] border border-[#8b5cf6]/30">API Deezer & iTunes</span>
+        </div>
+        <h1 id="heroTitle" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">Le monde sur écoute.</h1>
+        <p id="heroSubtitle" class="text-slate-400 text-xs sm:text-sm mt-3 font-normal max-w-xl">Les 50 morceaux les plus écoutés dans le monde depuis leur sortie — pochettes HD, albums, dates de sortie et extraits audio en direct.</p>
+      </div>
+      <div class="md:text-right shrink-0">
+        <p id="heroEditionTag" class="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500 mb-1">TOP 50 MONDE · ALL-TIME</p>
+        <p id="heroEditionTitle" class="text-sm sm:text-base font-semibold text-slate-200">Les titres les plus écoutés depuis leur sortie.</p>
+        <p id="heroDataInfo" class="text-[11px] text-[#a78bfa] mt-0.5 flex items-center md:justify-end gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#a78bfa]"></span>
+          <span id="heroDataText">Métadonnées en direct via Deezer & iTunes</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- PODIUM -->
+    <section id="podiumSection" class="pt-8 pb-10 border-b border-[#222d47]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[0.15em] text-[#a78bfa] mb-1">EN HAUT DU CLASSEMENT</p>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Le trio de tête</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <p id="podiumSourceLabel" class="text-xs text-slate-400">Pochettes HD, Albums & Extraits 30s</p>
+          <button id="refreshBtn" onclick="refreshCurrentRegion()" title="Actualiser le classement depuis l'API"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-full hitlyst-gradient-bg hover:brightness-110 text-white text-xs font-bold transition shadow-md shadow-[#8b5cf6]/20">
+            <svg id="refreshIcon" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+              <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+            </svg>
+            <span id="refreshLabel">Actualiser</span>
+          </button>
+        </div>
+      </div>
+      <div id="podiumGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Dynamique -->
+      </div>
+      <p id="podiumNote" class="text-[10px] text-slate-500 mt-3.5 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-[#8b5cf6] inline-block shrink-0"></span>
+        Classement des titres les plus écoutés depuis leur sortie. Pochettes, albums, dates de sortie et extraits audio fournis par Deezer & iTunes API.
+      </p>
+    </section>
+
+    <!-- CHART TABLE -->
+    <section class="pt-8">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
+        <div>
+          <h2 id="chartTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-white">Top 50 Monde — Depuis leur sortie</h2>
+          <p id="chartSubtitle" class="text-xs text-slate-400 mt-1">Les 50 morceaux les plus écoutés au monde avec pochette HD, album, date de sortie et écoute.</p>
+        </div>
+        <span id="chartBadge" class="self-start text-[10px] font-semibold uppercase tracking-[0.12em] text-[#c4b5fd] bg-[#8b5cf6]/10 border border-[#8b5cf6]/30 px-3 py-1.5 rounded-full shrink-0">TOP 50 MONDE</span>
+      </div>
+
+      <!-- Controls bar -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btnModeWorld" onclick="selectRegion('world')"
+            class="px-4 py-2 rounded-full text-xs font-semibold transition flex items-center gap-2 bg-[#8b5cf6]/15 text-[#c4b5fd] border border-[#8b5cf6]/45">
+            🌍 Monde : Top 50
+          </button>
+          <button id="btnModeCountry" onclick="activateCountryMode()"
+            class="px-4 py-2 rounded-full text-xs font-medium transition flex items-center gap-2 bg-[#131a2b] text-slate-400 hover:text-white border border-[#222d47]">
+            🏳️ Par pays : Top 10
+          </button>
+
+          <!-- Country dropdown -->
+          <div class="relative" id="countryDropdownContainer">
+            <button id="countryDropdownBtn" onclick="toggleCountryDropdown(event)" aria-haspopup="listbox" aria-expanded="false"
+              class="px-4 py-2 rounded-full text-xs font-medium bg-[#131a2b] hover:bg-[#1a2338] text-slate-300 border border-[#222d47] flex items-center gap-3 min-w-[175px] justify-between transition">
+              <span id="countryDropdownLabel" class="flex items-center gap-2">Choisir un pays</span>
+              <svg id="countryChevron" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div id="countryDropdownMenu" role="listbox"
+              class="hidden absolute left-0 mt-2 w-60 rounded-2xl bg-[#131a2b] border border-[#222d47] shadow-2xl shadow-black/90 py-1.5 z-30 overflow-hidden">
+              <div class="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">Classement mondial</div>
+              <button onclick="selectRegion('world')" data-region="world" class="country-option w-full px-3.5 py-2.5 text-left text-xs flex items-center justify-between hover:bg-white/[0.06] text-slate-300 transition">
+                <span class="flex items-center gap-2.5"><span class="text-sm">🌍</span><span>Monde · Top 50</span></span>
+                <span class="check-icon text-[#a78bfa] font-bold">✓</span>
+              </button>
+              <div class="my-1 border-t border-[#222d47]"></div>
+              <div class="px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Top 10 par pays</div>
+              <button onclick="selectRegion('france')" data-region="france" class="country-option w-full px-3.5 py-2.5 text-left text-xs flex items-center justify-between hover:bg-white/[0.06] text-slate-300 transition">
+                <span class="flex items-center gap-2.5"><span class="text-sm">🇫🇷</span><span>France · Top 10</span></span>
+                <span class="check-icon hidden text-[#a78bfa] font-bold">✓</span>
+              </button>
+              <button onclick="selectRegion('etats-unis')" data-region="etats-unis" class="country-option w-full px-3.5 py-2.5 text-left text-xs flex items-center justify-between hover:bg-white/[0.06] text-slate-300 transition">
+                <span class="flex items-center gap-2.5"><span class="text-sm">🇺🇸</span><span>États-Unis · Top 10</span></span>
+                <span class="check-icon hidden text-[#a78bfa] font-bold">✓</span>
+              </button>
+              <button onclick="selectRegion('italie')" data-region="italie" class="country-option w-full px-3.5 py-2.5 text-left text-xs flex items-center justify-between hover:bg-white/[0.06] text-slate-300 transition">
+                <span class="flex items-center gap-2.5"><span class="text-sm">🇮🇹</span><span>Italie · Top 10</span></span>
+                <span class="check-icon hidden text-[#a78bfa] font-bold">✓</span>
+              </button>
+              <button onclick="selectRegion('allemagne')" data-region="allemagne" class="country-option w-full px-3.5 py-2.5 text-left text-xs flex items-center justify-between hover:bg-white/[0.06] text-slate-300 transition">
+                <span class="flex items-center gap-2.5"><span class="text-sm">🇩🇪</span><span>Allemagne · Top 10</span></span>
+                <span class="check-icon hidden text-[#a78bfa] font-bold">✓</span>
+              </button>
+              <button onclick="selectRegion('espagne')" data-region="espagne" class="country-option w-full px-3.5 py-2.5 text-left text-xs flex items-center justify-between hover:bg-white/[0.06] text-slate-300 transition">
+                <span class="flex items-center gap-2.5"><span class="text-sm">🇪🇸</span><span>Espagne · Top 10</span></span>
+                <span class="check-icon hidden text-[#a78bfa] font-bold">✓</span>
+              </button>
+            </div>
+          </div>
+          <span id="scopeCaption" class="text-[11px] text-slate-500 ml-1">50 titres chargés via API</span>
+        </div>
+        <div class="flex items-center gap-2 text-[11px] text-slate-500">
+          <span id="countBadge" class="font-semibold text-slate-300">50 titres</span>
+          <span>·</span>
+          <span id="sourceInfo" class="text-[#a78bfa] flex items-center gap-1 font-medium">
+            <svg class="w-3 h-3 fill-current inline" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            Deezer & iTunes Connectés
+          </span>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="bg-[#131a2b] border border-[#222d47] rounded-2xl overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#222d47] text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500 bg-[#161e31]">
+                <th class="py-3.5 pl-5 pr-3 w-14 cursor-pointer hover:text-slate-300 select-none transition" onclick="setSortMode('rank')" title="Trier par classement"># <span id="sortRankArrow" class="text-[#a78bfa]">↑</span></th>
+                <th class="py-3.5 px-3">TITRE / ARTISTE</th>
+                <th class="py-3.5 px-3 hidden md:table-cell">ALBUM</th>
+                <th class="py-3.5 px-3 text-right cursor-pointer hover:text-slate-300 select-none transition" onclick="setSortMode('date')" title="Trier par date de sortie">
+                  <span class="inline-flex items-center justify-end gap-1">
+                    DATE DE SORTIE
+                    <span id="sortDateArrow" class="text-slate-600">↕</span>
+                  </span>
+                </th>
+                <th class="py-3.5 px-3 text-right hidden sm:table-cell w-20">DURÉE</th>
+                <th class="py-3.5 pl-3 pr-5 text-right w-28">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="chartTableBody" class="divide-y divide-[#222d47]/70 text-xs sm:text-[13px]"></tbody>
+          </table>
+        </div>
+        <div id="emptySearchState" class="hidden py-16 px-4 text-center">
+          <p class="text-slate-400 text-sm font-medium">Aucun titre, artiste ou album ne correspond à votre recherche.</p>
+          <button onclick="clearSearch()" class="mt-3 text-xs text-[#a78bfa] hover:underline">Réinitialiser le filtre</button>
+        </div>
+        <!-- Loading skeleton -->
+        <div id="loadingSkeleton" class="hidden p-6 space-y-4">
+          <div class="text-center text-xs text-slate-400 mb-4 flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 text-[#8b5cf6] animate-spin" viewBox="0 0 24 24" fill="none">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+            </svg>
+            <span id="skeletonText">Chargement des titres depuis les APIs Deezer & iTunes...</span>
+          </div>
+          <div class="animate-pulse flex items-center justify-between py-2 border-b border-white/[0.04]">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-slate-800 rounded-lg"></div>
+              <div class="space-y-1.5"><div class="w-36 h-3 bg-slate-800 rounded"></div><div class="w-24 h-2.5 bg-slate-800/60 rounded"></div></div>
+            </div>
+            <div class="w-20 h-3 bg-slate-800 rounded hidden md:block"></div>
+            <div class="w-16 h-3 bg-slate-800 rounded"></div>
+          </div>
+          <div class="animate-pulse flex items-center justify-between py-2 border-b border-white/[0.04]">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-slate-800 rounded-lg"></div>
+              <div class="space-y-1.5"><div class="w-44 h-3 bg-slate-800 rounded"></div><div class="w-28 h-2.5 bg-slate-800/60 rounded"></div></div>
+            </div>
+            <div class="w-24 h-3 bg-slate-800 rounded hidden md:block"></div>
+            <div class="w-16 h-3 bg-slate-800 rounded"></div>
+          </div>
+          <div class="animate-pulse flex items-center justify-between py-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-slate-800 rounded-lg"></div>
+              <div class="space-y-1.5"><div class="w-32 h-3 bg-slate-800 rounded"></div><div class="w-20 h-2.5 bg-slate-800/60 rounded"></div></div>
+            </div>
+            <div class="w-20 h-3 bg-slate-800 rounded hidden md:block"></div>
+            <div class="w-16 h-3 bg-slate-800 rounded"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-4 text-[11px] text-slate-500 px-1">
+        <p id="tableFooterLeft">Titres classés avec pochettes HD, albums et dates de sortie via API.</p>
+        <p id="tableFooterRight" class="font-medium text-slate-400">50 / 50 titres</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW: FAVORIS ==================== -->
+  <section id="view-favoris" class="hidden flex-1 max-w-[1180px] w-full mx-auto px-4 sm:px-8 pt-8 sm:pt-12 pb-24">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 sm:pb-10 border-b border-[#222d47]">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#ec4899] inline-block font-mono">MA BIBLIOTHÈQUE</p>
+          <span id="favCountHeaderBadge" class="text-[9px] font-semibold uppercase px-2 py-0.5 rounded-full bg-[#ec4899]/15 text-[#f472b6] border border-[#ec4899]/30">0 favori</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">Mes Titres Favoris.</h1>
+        <p class="text-slate-400 text-xs sm:text-sm mt-3 font-normal max-w-xl">Retrouvez tous vos morceaux sauvegardés avec leurs albums, dates de sortie et extraits audio de 30 secondes.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="playAllFavorites()" id="btnPlayAllFav" class="flex items-center gap-2 px-4 py-2 rounded-full hitlyst-gradient-bg text-white font-bold text-xs transition shadow-md shadow-[#8b5cf6]/25 hover:scale-105 active:scale-95">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span>Tout écouter</span>
+        </button>
+        <button onclick="clearAllFavorites()" class="px-3.5 py-2 rounded-full bg-white/[0.04] hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 border border-white/[0.08] hover:border-rose-500/30 text-xs font-medium transition" title="Supprimer tous les favoris">
+          Vider
+        </button>
+      </div>
+    </div>
+
+    <!-- Empty state favoris -->
+    <div id="favEmptyState" class="hidden py-20 text-center">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#ec4899]/10 border border-[#ec4899]/30 flex items-center justify-center text-[#ec4899]">
+        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+      <h3 class="text-lg font-bold text-white mb-2">Aucun favori pour le moment</h3>
+      <p class="text-xs text-slate-400 max-w-md mx-auto mb-6">Parcourez le Top 50 Monde ou les Top 10 par pays et cliquez sur l'icône cœur ♥ à côté d'un morceau pour l'ajouter à vos favoris.</p>
+      <button onclick="switchTab('classement')" class="px-5 py-2.5 rounded-full hitlyst-gradient-bg text-white font-bold text-xs transition shadow-lg shadow-[#8b5cf6]/25 hover:scale-105">
+        Explorer les classements
+      </button>
+    </div>
+
+    <!-- Table favoris -->
+    <div id="favTableContainer" class="pt-8">
+      <div class="bg-[#131a2b] border border-[#222d47] rounded-2xl overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#222d47] text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500 bg-[#161e31]">
+                <th class="py-3.5 pl-5 pr-3 w-12">#</th>
+                <th class="py-3.5 px-3">TITRE / ARTISTE</th>
+                <th class="py-3.5 px-3 hidden md:table-cell">ALBUM</th>
+                <th class="py-3.5 px-3 text-right">DATE DE SORTIE</th>
+                <th class="py-3.5 px-3 text-right hidden sm:table-cell w-20">DURÉE</th>
+                <th class="py-3.5 pl-3 pr-5 text-right w-28">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="favTableBody" class="divide-y divide-[#222d47]/70 text-xs sm:text-[13px]">
+              <!-- Dynamique -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: DÉCOUVERTES (PAYS) ==================== -->
+  <section id="view-decouvertes" class="hidden flex-1 max-w-[1180px] w-full mx-auto px-4 sm:px-8 pt-12 pb-24">
+    <div class="pb-8 border-b border-[#222d47]">
+      <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#a78bfa] inline-block mb-2 font-mono">CLASSEMENTS NATIONAUX · TOP 10</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Top 10 par pays (Depuis leur sortie)</h1>
+      <p class="text-slate-400 text-sm mt-2">Sélectionnez un pays pour afficher le Top 10 des titres les plus écoutés depuis leur sortie, avec pochettes, albums et dates de sortie.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+      <div onclick="jumpToCountryFromDiscover('france')" class="cursor-pointer bg-[#131a2b] hover:bg-[#1a2338] border border-[#222d47] hover:border-[#8b5cf6]/50 rounded-2xl p-6 transition group">
+        <div class="flex items-center justify-between mb-4"><span class="text-2xl">🇫🇷</span><span class="text-[10px] font-bold uppercase tracking-wider text-[#c4b5fd] bg-[#8b5cf6]/15 px-2.5 py-1 rounded-full">Top 10 FR</span></div>
+        <h3 class="text-lg font-bold text-white group-hover:text-[#a78bfa] transition">France</h3>
+        <p class="text-xs text-slate-400 mt-1">Les 10 morceaux les plus écoutés en France depuis leur sortie</p>
+        <p class="text-[11px] text-slate-500 mt-3">Cliquez pour ouvrir le Top 10 France.</p>
+      </div>
+      <div onclick="jumpToCountryFromDiscover('etats-unis')" class="cursor-pointer bg-[#131a2b] hover:bg-[#1a2338] border border-[#222d47] hover:border-[#8b5cf6]/50 rounded-2xl p-6 transition group">
+        <div class="flex items-center justify-between mb-4"><span class="text-2xl">🇺🇸</span><span class="text-[10px] font-bold uppercase tracking-wider text-[#c4b5fd] bg-[#8b5cf6]/15 px-2.5 py-1 rounded-full">Top 10 US</span></div>
+        <h3 class="text-lg font-bold text-white group-hover:text-[#a78bfa] transition">États-Unis</h3>
+        <p class="text-xs text-slate-400 mt-1">Les 10 titres historiques les plus populaires aux États-Unis</p>
+        <p class="text-[11px] text-slate-500 mt-3">Cliquez pour ouvrir le Top 10 USA.</p>
+      </div>
+      <div onclick="jumpToCountryFromDiscover('italie')" class="cursor-pointer bg-[#131a2b] hover:bg-[#1a2338] border border-[#222d47] hover:border-[#8b5cf6]/50 rounded-2xl p-6 transition group">
+        <div class="flex items-center justify-between mb-4"><span class="text-2xl">🇮🇹</span><span class="text-[10px] font-bold uppercase tracking-wider text-[#c4b5fd] bg-[#8b5cf6]/15 px-2.5 py-1 rounded-full">Top 10 IT</span></div>
+        <h3 class="text-lg font-bold text-white group-hover:text-[#a78bfa] transition">Italie</h3>
+        <p class="text-xs text-slate-400 mt-1">Les 10 classiques et titres les plus écoutés en Italie</p>
+        <p class="text-[11px] text-slate-500 mt-3">Cliquez pour ouvrir le Top 10 Italie.</p>
+      </div>
+      <div onclick="jumpToCountryFromDiscover('allemagne')" class="cursor-pointer bg-[#131a2b] hover:bg-[#1a2338] border border-[#222d47] hover:border-[#8b5cf6]/50 rounded-2xl p-6 transition group">
+        <div class="flex items-center justify-between mb-4"><span class="text-2xl">🇩🇪</span><span class="text-[10px] font-bold uppercase tracking-wider text-[#c4b5fd] bg-[#8b5cf6]/15 px-2.5 py-1 rounded-full">Top 10 DE</span></div>
+        <h3 class="text-lg font-bold text-white group-hover:text-[#a78bfa] transition">Allemagne</h3>
+        <p class="text-xs text-slate-400 mt-1">Les 10 morceaux incontournables en Allemagne depuis leur sortie</p>
+        <p class="text-[11px] text-slate-500 mt-3">Cliquez pour ouvrir le Top 10 Allemagne.</p>
+      </div>
+      <div onclick="jumpToCountryFromDiscover('espagne')" class="cursor-pointer bg-[#131a2b] hover:bg-[#1a2338] border border-[#222d47] hover:border-[#8b5cf6]/50 rounded-2xl p-6 transition group">
+        <div class="flex items-center justify-between mb-4"><span class="text-2xl">🇪🇸</span><span class="text-[10px] font-bold uppercase tracking-wider text-[#c4b5fd] bg-[#8b5cf6]/15 px-2.5 py-1 rounded-full">Top 10 ES</span></div>
+        <h3 class="text-lg font-bold text-white group-hover:text-[#a78bfa] transition">Espagne</h3>
+        <p class="text-xs text-slate-400 mt-1">Les 10 plus grands succès hispaniques en Espagne</p>
+        <p class="text-[11px] text-slate-500 mt-3">Cliquez pour ouvrir le Top 10 Espagne.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: À PROPOS ==================== -->
+  <section id="view-apropos" class="hidden flex-1 max-w-[820px] w-full mx-auto px-4 sm:px-8 pt-12 pb-24">
+    <div class="pb-8 border-b border-[#222d47]">
+      <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#a78bfa] inline-block mb-2 font-mono">ARCHITECTURE TECHNIQUE</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">À propos de HitLyst</h1>
+      <p class="text-slate-400 text-sm mt-2">Atelier de Professionnalisation BTS SIO SLAM — APIs publiques Deezer & iTunes sans clé privée exposée.</p>
+    </div>
+    <div class="space-y-6 mt-8 text-sm text-slate-300 leading-relaxed">
+      <div class="bg-[#131a2b] border border-[#222d47] rounded-2xl p-6">
+        <h3 class="text-base font-bold text-white mb-2 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#8b5cf6]"></span>
+          APIs Publiques Deezer & iTunes (Sécurité Maximale)
+        </h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Toutes les données de l'application (titres, artistes, albums, pochettes HD, dates de sortie et extraits audio de 30 secondes) sont récupérées dynamiquement en JavaScript via l'API publique <strong>Deezer</strong> (<code>api.deezer.com</code>) et l'API publique <strong>iTunes Search</strong> (<code>itunes.apple.com/search</code>). Aucune clé API ni secret privé n'est stocké dans le code source.
+        </p>
+      </div>
+
+      <div class="bg-[#131a2b] border border-[#222d47] rounded-2xl p-6">
+        <h3 class="text-base font-bold text-white mb-2 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#3b82f6]"></span>
+          Top 50 Monde & Top 10 par Pays (All-Time)
+        </h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          La vue principale présente les <strong>50 morceaux les plus écoutés dans le monde depuis leur sortie</strong>, tandis que le sélecteur par pays propose le <strong>Top 10 historique</strong> pour la France, les États-Unis, l'Italie, l'Allemagne et l'Espagne.
+        </p>
+      </div>
+
+      <div class="bg-[#131a2b] border border-[#222d47] rounded-2xl p-6">
+        <h3 class="text-base font-bold text-white mb-2 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#ec4899]"></span>
+          Système de Favoris (Persistance Locale)
+        </h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Le module de favoris permet de sauvegarder n'importe quel morceau en un clic sur le cœur ♥. Les données sont conservées dans le <code>localStorage</code> du navigateur pour une persistance immédiate sans serveur tiers.
+        </p>
+      </div>
+
+      <div class="bg-[#131a2b] border border-[#222d47] rounded-2xl p-6">
+        <h3 class="text-base font-bold text-white mb-2 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          Comptes Utilisateurs, Sécurité & RGPD
+        </h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Les comptes sont protégés par un hachage cryptographique <strong>PBKDF2-SHA256 avec sel aléatoire unique</strong> (100 000 itérations via Web Crypto API), une politique de mot de passe fort et une protection anti-force brute. Conformément au <strong>RGPD</strong>, le consentement est explicite, les données restent sur votre appareil et vous disposez d'un accès complet, de la portabilité (export JSON) et du droit à l'oubli (suppression immédiate).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-auto border-t border-[#222d47] bg-[#0b0f19] py-8 text-xs text-slate-500">
+    <div class="max-w-[1180px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <svg class="h-6 w-auto" viewBox="0 0 170 70" fill="none">
+            <defs>
+              <linearGradient id="hBF" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
+              <linearGradient id="hGF" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
+            </defs>
+            <path d="M128 36V13H122.5L131.5 3L140.5 13H135V36H128Z" fill="url(#hBF)"/>
+            <path d="M141 11C154.5 11 165.5 21.5 166 34.8L157.5 33.2C156.8 25.5 150 19.5 141 19.5V11Z" fill="url(#hBF)"/>
+            <path d="M141 22.5C148 22.5 153.5 27.5 154.2 33.5L149 32.5C148.3 29.2 145 26.8 141 26.8V22.5Z" fill="url(#hBF)"/>
+            <circle cx="144.5" cy="31" r="3" fill="url(#hBF)"/>
+            <text x="4" y="61" font-family="Inter, sans-serif" font-weight="800" font-size="42" letter-spacing="-1.5" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.2" paint-order="stroke">Hit</text>
+            <text x="66" y="61" font-family="Inter, sans-serif" font-weight="800" font-size="42" letter-spacing="-1.5" fill="url(#hGF)">Lyst</text>
+          </svg>
+          <span class="text-xs text-slate-500">Top 50 Monde & Top 10 par Pays.</span>
+        </div>
+        <p class="text-[11px] text-slate-600 leading-relaxed">
+          Pochettes HD, albums, dates de sortie et extraits audio fournis en direct via les APIs publiques Deezer & iTunes.
+        </p>
+      </div>
+      <div class="sm:text-right space-y-2">
+        <div class="flex items-center sm:justify-end gap-5 text-xs text-slate-400">
+          <button onclick="switchTab('classement')" class="hover:text-white transition">Classement</button>
+          <button onclick="switchTab('favoris')" class="hover:text-white transition">Favoris</button>
+          <button onclick="switchTab('decouvertes')" class="hover:text-white transition">Pays (Top 10)</button>
+          <button onclick="switchTab('apropos')" class="hover:text-white transition">À propos</button>
+          <button onclick="openPrivacyModal()" class="hover:text-white transition">Confidentialité</button>
+        </div>
+        <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-600">
+          POWERED BY DEEZER & ITUNES PUBLIC API
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MINI PLAYER ==================== -->
+  <div id="miniPlayer" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-[840px] bg-[#131a2b]/95 backdrop-blur-xl border border-[#222d47] rounded-2xl px-4 py-3 shadow-2xl shadow-black">
+    <audio id="htmlAudioPlayer" preload="none"></audio>
+    <div class="flex items-center justify-between gap-3 sm:gap-4">
+      <div class="flex items-center gap-3 min-w-0 flex-1">
+        <div id="playerCover" class="w-11 h-11 rounded-lg shrink-0 overflow-hidden border border-white/10 bg-[#0b0f19]"></div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <p id="playerTitle" class="text-xs sm:text-sm font-bold text-white truncate">Titre</p>
+            <span class="flex items-end gap-0.5 h-3 shrink-0" id="playerEq">
+              <span class="w-0.5 bg-[#8b5cf6] rounded-full eq-bar-1"></span>
+              <span class="w-0.5 bg-[#3b82f6] rounded-full eq-bar-2"></span>
+              <span class="w-0.5 bg-[#ec4899] rounded-full eq-bar-3"></span>
+            </span>
+          </div>
+          <div class="flex items-center gap-2 mt-0.5">
+            <p id="playerArtist" class="text-[11px] text-slate-400 truncate">Artiste</p>
+            <span id="playerSourceBadge" class="hidden sm:inline-block text-[9px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#8b5cf6]/15 text-[#c4b5fd] border border-[#8b5cf6]/25 shrink-0">Extrait 30s</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Bouton favori dans le player -->
+        <button id="playerFavBtn" onclick="toggleFavorite(currentTrack)" class="w-8 h-8 rounded-full hover:bg-white/[0.06] text-slate-400 hover:text-[#ec4899] flex items-center justify-center transition" title="Ajouter aux favoris">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </button>
+        <button onclick="playAdjacentTrack(-1)" class="w-8 h-8 rounded-full hover:bg-white/[0.06] text-slate-300 hover:text-white flex items-center justify-center transition" title="Piste précédente">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button onclick="togglePlayPause()" id="playerPlayPauseBtn" class="w-9 h-9 rounded-full hitlyst-play-btn hover:brightness-110 text-white flex items-center justify-center transition font-bold">
+          <svg id="iconPause" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg id="iconPlay" class="w-4 h-4 fill-current hidden ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button onclick="playAdjacentTrack(1)" class="w-8 h-8 rounded-full hover:bg-white/[0.06] text-slate-300 hover:text-white flex items-center justify-center transition" title="Piste suivante">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+        <div class="hidden md:flex flex-col items-end w-32 ml-1">
+          <div onclick="seekAudio(event)" class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden cursor-pointer">
+            <div id="playerProgress" class="h-full hitlyst-gradient-bg w-0 transition-all duration-150"></div>
+          </div>
+          <span id="playerTime" class="text-[10px] text-slate-500 mt-1 tabular-nums">0:00 / 0:30</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-1.5 ml-1">
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07"/>
+          </svg>
+          <input id="volumeSlider" type="range" min="0" max="100" value="75" oninput="updateVolume(this.value)" class="w-16 accent-[#8b5cf6] h-1 bg-slate-700 rounded-lg cursor-pointer">
+        </div>
+        <a id="playerExternalLink" href="#" target="_blank" rel="noopener noreferrer" title="Ouvrir la fiche du morceau"
+          class="flex items-center justify-center w-7 h-7 rounded-full bg-[#8b5cf6]/20 hover:bg-[#8b5cf6]/30 text-[#c4b5fd] transition ml-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 7v12a2 2 0 002 2h12a2 2 0 002-2v-5"/>
+          </svg>
+        </a>
+        <button onclick="closePlayer()" class="text-slate-500 hover:text-white p-1.5 text-xs ml-1" title="Fermer">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TRACK DETAIL MODAL ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-[#131a2b] border border-[#222d47] rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-500 hover:text-white w-8 h-8 rounded-full hover:bg-white/[0.06] flex items-center justify-center transition">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PRIVACY / RGPD MODAL ==================== -->
+  <div id="privacyModal" class="hidden fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target.id==='privacyModal') closePrivacyModal()">
+    <div class="bg-[#131a2b] border border-[#222d47] rounded-2xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closePrivacyModal()" class="absolute top-4 right-4 text-slate-500 hover:text-white w-8 h-8 rounded-full hover:bg-white/[0.06] flex items-center justify-center transition">✕</button>
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Conformité RGPD</span>
+        <h3 class="text-base font-bold text-white">Politique de Confidentialité</h3>
+      </div>
+      <div class="text-xs text-slate-300 space-y-3 leading-relaxed">
+        <div class="bg-[#0b0f19] border border-[#222d47] rounded-xl p-3.5">
+          <p class="font-semibold text-white mb-1">1. Minimisation & Données collectées</p>
+          <p class="text-slate-400">Seules les données strictement nécessaires au fonctionnement de votre espace personnel sont enregistrées : pseudonyme, adresse email, question/réponse secrète chiffrée et morceaux favoris.</p>
+        </div>
+        <div class="bg-[#0b0f19] border border-[#222d47] rounded-xl p-3.5">
+          <p class="font-semibold text-white mb-1">2. Sécurité & Chiffrement</p>
+          <p class="text-slate-400">Aucun mot de passe ni réponse secrète n'est stocké en clair. Tous les secrets sont hachés localement via <strong>PBKDF2-SHA256</strong> (sel aléatoire 128 bits, 100 000 itérations). Aucune donnée personnelle n'est transmise à un serveur externe.</p>
+        </div>
+        <div class="bg-[#0b0f19] border border-[#222d47] rounded-xl p-3.5">
+          <p class="font-semibold text-white mb-1">3. Vos Droits (Art. 15, 16, 17 & 20 RGPD)</p>
+          <p class="text-slate-400">Depuis l'espace <strong>Mon Compte</strong>, vous pouvez à tout moment consulter vos données, modifier votre profil, <strong>exporter vos données au format JSON</strong> (portabilité) ou <strong>supprimer définitivement votre compte</strong> (droit à l'oubli).</p>
+        </div>
+        <p class="text-[11px] text-slate-500">Les recherches musicales utilisent uniquement les APIs publiques Deezer & iTunes sans traqueur publicitaire ni clé privée exposée.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AUTH MODAL (CONNEXION / INSCRIPTION / MDP OUBLIÉ) ==================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-[#131a2b] border border-[#222d47] rounded-2xl max-w-md w-full p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-500 hover:text-white w-8 h-8 rounded-full hover:bg-white/[0.06] flex items-center justify-center transition">✕</button>
+
+      <!-- Onglets Connexion / Inscription -->
+      <div id="authTabsHeader" class="flex items-center gap-2 bg-[#0b0f19] p-1 rounded-xl border border-[#222d47] mb-5 mr-8">
+        <button type="button" id="authTabLoginBtn" onclick="switchAuthMode('login')" class="flex-1 py-2 rounded-lg text-xs font-bold transition bg-[#8b5cf6] text-white">Connexion</button>
+        <button type="button" id="authTabRegisterBtn" onclick="switchAuthMode('register')" class="flex-1 py-2 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white">Créer un compte</button>
+      </div>
+
+      <!-- FORMULAIRE CONNEXION -->
+      <form id="authLoginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <h3 class="text-lg font-bold text-white">Content de vous revoir</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Connectez-vous pour retrouver vos favoris personnels.</p>
+        </div>
+        <div>
+          <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Adresse email</label>
+          <input id="loginEmail" type="email" required autocomplete="email" placeholder="exemple@email.com"
+            class="w-full bg-[#0b0f19] border border-[#222d47] focus:border-[#8b5cf6] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none transition" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Mot de passe</label>
+            <button type="button" onclick="switchAuthMode('forgot')" class="text-[11px] text-[#a78bfa] hover:underline font-medium">Mot de passe oublié ?</button>
+          </div>
+          <div class="relative">
+            <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Votre mot de passe"
+              class="w-full bg-[#0b0f19] border border-[#222d47] focus:border-[#8b5cf6] rounded-xl pl-3.5 pr-10 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none transition" />
+            <button type="button" onclick="togglePasswordVisibility('loginPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white text-xs" title="Afficher/Masquer">👁</button>
+          </div>
+        </div>
+        <p id="loginErrorMsg" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl hitlyst-gradient-bg hover:brightness-110 text-white font-bold text-xs transition shadow-lg shadow-[#8b5cf6]/25">
+          Se connecter
+        </button>
+        <p class="text-[11px] text-center text-slate-500">
+          Pas encore de compte ? <button type="button" onclick="switchAuthMode('register')" class="text-[#a78bfa] hover:underline font-semibold">Créer un compte sécurisé</button>
+        </p>
+      </form>
+
+      <!-- FORMULAIRE INSCRIPTION -->
+      <form id="authRegisterForm" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3.5">
+        <div>
+          <h3 class="text-lg font-bold text-white">Créer un compte HitLyst</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Chiffrement local PBKDF2-SHA256 & conformité RGPD.</p>
+        </div>
+        <div>
+          <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Pseudonyme</label>
+          <input id="regPseudo" type="text" required minlength="2" maxlength="30" placeholder="Votre pseudo (ex: Alex)"
+            class="w-full bg-[#0b0f19] border border-[#222d47] focus:border-[#8b5cf6] rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-600 focus:outline-none transition" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Adresse email</label>
+          <input id="regEmail" type="email" required autocomplete="email" placeholder="exemple@email.com"
+            class="w-full bg-[#0b0f19] border border-[#222d47] focus:border-[#8b5cf6] rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-600 focus:outline-none transition" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Mot de passe fort</label>
+          <div class="relative">
+            <input id="regPassword" type="password" required autocomplete="new-password" oninput="updatePasswordMeter(this.value, 'reg')" placeholder="Min. 8 car., Maj, min, chiffre, spécial"
+              class="w-full bg-[#0b0f19] border border-[#222d47] focus:border-[#8b5cf6] rounded-xl pl-3.5 pr-10 py-2 text-xs text-white placeholder-slate-600 focus:outline-none transition" />
+            <button type="button" onclick="togglePasswordVisibility('regPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white text-xs" title="Afficher/Masquer">👁</button>
+          </div>
+          <!-- Jauge robustesse mot de passe -->
+          <div class="mt-2 space-y-1.5">
+            <div class="grid grid-cols-4 gap-1 h-1">
+              <div id="regStrengthBar1" class="rounded-full bg-slate-800 transition-colors"></div>
+              <div id="regStrengthBar2" class="rounded-full bg-slate-800 transition-colors"></div>
+              <div id="regStrengthBar3" class="rounded-full bg-slate-800 transition-colors"></div>
+              <div id="regStrengthBar4" class="rounded-full bg-slate-800 transition-colors"></div>
+            </div>
+            <p id="regStrengthText" class="text-[10px] text-slate-500">Exigé : 8+ caractères, majuscule, minuscule, chiffre, caractère spécial.</p>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Confirmer le mot de passe</label>
+          <input id="regPasswordConfirm" type="password" required autocomplete="new-password" placeholder="Retapez le mot de passe"
+            class="w-full bg-[#0b0f19] border border-[#222d47] focus:border-[#8b5cf6] rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-600 focus:outline-none transition" />
+        </div>
+        <div class="bg-[#0b0f19] border border-[#222d47] rounded-xl p-3 space-y-2">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#a78bfa]">Récupération (en cas d'oubli du mot de passe)</p>
+          <select id="regSecQuestion" required class="w-full bg-[#131a2b] border border-[#222d47] rounded-lg px-3 py-2 text-xs text-white focus:border-[#8b5cf6] focus:outline-none">
+            <option value="Quel est le nom de votre premier animal ?">Quel est le nom de votre premier animal ?</option>
+            <option value="Quelle est votre ville de naissance ?">Quelle est votre ville de naissance ?</option>
+            <option value="Quel est votre artiste musical préféré ?">Quel est votre artiste musical préféré ?</option>
+            <option value="Quel est le prénom de votre meilleur(e) ami(e) ?">Quel est le prénom de votre meilleur(e) ami(e) ?</option>
+          </select>
+          <input id="regSecAnswer" type="text" required minlength="2" placeholder="Votre réponse secrète (stockée hachée)"
+            class="w-full bg-[#131a2b] border border-[#222d47] focus:border-[#8b5cf6] rounded-lg px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none" />
+        </div>
+        <label class="flex items-start gap-2.5 text-[11px] text-slate-300 cursor-pointer select-none pt-1">
+          <input id="regRgpdConsent" type="checkbox" required class="mt-0.5 rounded accent-[#8b5cf6] shrink-0" />
+          <span>
+            J'accepte la <button type="button" onclick="openPrivacyModal()" class="text-[#a78bfa] underline">politique de confidentialité RGPD</button> et le stockage local chiffré de mon compte sur cet appareil (consentement explicite, modifiable à tout moment).
+          </span>
+        </label>
+        <p id="regErrorMsg" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl hitlyst-gradient-bg hover:brightness-110 text-white font-bold text-xs transition shadow-lg shadow-[#8b5cf6]/25">
+          Créer mon compte sécurisé
+        </button>
+      </form>
+
+      <!-- FORMULAIRE MOT DE PASSE OUBLIÉ -->
+      <div id="authForgotContainer" class="hidden space-y-4">
+        <div>
+          <button type="button" onclick="switchAuthMode('login')" class="text-xs text-slate-400 hover:text-white flex items-center gap-1 mb-2 transition">← Retour à la connexion</button>
+          <h3 class="text-lg font-bold text-white">Mot de passe oublié</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Réinitialisez votre mot de passe grâce à votre question de sécurité chiffrée.</p>
+        </div>
+
+        <!-- Étape 1 : Email -->
+        <form id="forgotStep1Form" onsubmit="handleForgotStep1(event)" class="space-y-3">
+          <div>
+            <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Adresse email du compte</label>
+            <input id="forgotEmail" type="email" required placeholder="exemple@email.com"
+              class="w-full bg-[#0b0f19] border border-[#222d47] focus:border-[#8b5cf6] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none" />
+          </div>
+          <p id="forgotStep1Error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></p>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-bold text-xs transition">
+            Vérifier le compte
+          </button>
+        </form>
+
+        <!-- Étape 2 : Réponse secrète + Nouveau MDP -->
+        <form id="forgotStep2Form" onsubmit="handleForgotStep2(event)" class="hidden space-y-3">
+          <div class="bg-[#0b0f19] border border-[#222d47] rounded-xl p-3">
+            <p class="text-[10px] uppercase tracking-wider text-slate-500 mb-1">Question de sécurité</p>
+            <p id="forgotQuestionText" class="text-xs font-semibold text-[#c4b5fd]"></p>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Votre réponse secrète</label>
+            <input id="forgotAnswer" type="text" required placeholder="Réponse définie à l'inscription"
+              class="w-full bg-[#0b0f19] border border-[#222d47] focus:border-[#8b5cf6] rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Nouveau mot de passe fort</label>
+            <div class="relative">
+              <input id="forgotNewPassword" type="password" required oninput="updatePasswordMeter(this.value, 'forgot')" placeholder="Min. 8 car., Maj, min, chiffre, spécial"
+                class="w-full bg-[#0b0f19] border border-[#222d47] focus:border-[#8b5cf6] rounded-xl pl-3.5 pr-10 py-2 text-xs text-white placeholder-slate-600 focus:outline-none" />
+              <button type="button" onclick="togglePasswordVisibility('forgotNewPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white text-xs">👁</button>
+            </div>
+            <div class="mt-2 space-y-1">
+              <div class="grid grid-cols-4 gap-1 h-1">
+                <div id="forgotStrengthBar1" class="rounded-full bg-slate-800 transition-colors"></div>
+                <div id="forgotStrengthBar2" class="rounded-full bg-slate-800 transition-colors"></div>
+                <div id="forgotStrengthBar3" class="rounded-full bg-slate-800 transition-colors"></div>
+                <div id="forgotStrengthBar4" class="rounded-full bg-slate-800 transition-colors"></div>
+              </div>
+              <p id="forgotStrengthText" class="text-[10px] text-slate-500">8+ caractères, majuscule, minuscule, chiffre, spécial.</p>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Confirmer le nouveau mot de passe</label>
+            <input id="forgotNewPasswordConfirm" type="password" required placeholder="Retapez le mot de passe"
+              class="w-full bg-[#0b0f19] border border-[#222d47] focus:border-[#8b5cf6] rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-600 focus:outline-none" />
+          </div>
+          <p id="forgotStep2Error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2"></p>
+          <button type="submit" class="w-full py-2.5 rounded-xl hitlyst-gradient-bg hover:brightness-110 text-white font-bold text-xs transition">
+            Réinitialiser le mot de passe
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ACCOUNT & RGPD MODAL ==================== -->
+  <div id="accountModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-[#131a2b] border border-[#222d47] rounded-2xl max-w-md w-full p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-500 hover:text-white w-8 h-8 rounded-full hover:bg-white/[0.06] flex items-center justify-center transition">✕</button>
+      <div id="accountModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================
+    // CONFIGURATION DES RÉGIONS & APIs (DEEZER + ITUNES)
+    // Monde = Top 50 depuis leur sortie
+    // Pays  = Top 10 depuis leur sortie
+    // =========================================================
+    const COUNTRY_META = {
+      world: {
+        label: "Monde", flag: "🌍", limit: 50, countryCode: "US",
+        playlistIds: ["16005084263", "15904721423"],
+        fallbackQuery: "top hits classics",
+        heroTitle: "Le monde sur écoute.",
+        heroSubtitle: "Les 50 morceaux les plus écoutés dans le monde depuis leur sortie — pochettes HD, albums, dates de sortie et extraits audio.",
+        editionTag: "TOP 50 MONDE · ALL-TIME",
+        editionTitle: "Les titres les plus écoutés depuis leur sortie.",
+        chartTitle: "Top 50 Monde — Depuis leur sortie",
+        chartSubtitle: "Les 50 morceaux les plus écoutés au monde avec pochette, album et date de sortie.",
+        scopeCaption: "50 titres chargés via API",
+        badgeLabel: "TOP 50 MONDE"
+      },
+      france: {
+        label: "France", flag: "🇫🇷", limit: 10, countryCode: "FR",
+        playlistIds: ["10154160762", "13806621421"],
+        fallbackQuery: "top france classics",
+        heroTitle: "La France sur écoute.",
+        heroSubtitle: "Le Top 10 des morceaux les plus écoutés en France depuis leur sortie — pochettes HD, albums et dates de sortie.",
+        editionTag: "TOP 10 FRANCE · ALL-TIME",
+        editionTitle: "Les titres les plus écoutés en France.",
+        chartTitle: "Top 10 France — Depuis leur sortie",
+        chartSubtitle: "Les 10 morceaux les plus écoutés en France avec pochette, album et date de sortie.",
+        scopeCaption: "10 titres chargés via API",
+        badgeLabel: "TOP 10 FRANCE"
+      },
+      'etats-unis': {
+        label: "États-Unis", flag: "🇺🇸", limit: 10, countryCode: "US",
+        playlistIds: ["15891247863", "15870670621"],
+        fallbackQuery: "greatest hits usa",
+        heroTitle: "Les USA sur écoute.",
+        heroSubtitle: "Le Top 10 des morceaux les plus écoutés aux États-Unis depuis leur sortie — pochettes HD, albums et dates de sortie.",
+        editionTag: "TOP 10 ÉTATS-UNIS · ALL-TIME",
+        editionTitle: "Les plus grands hits américains.",
+        chartTitle: "Top 10 États-Unis — Depuis leur sortie",
+        chartSubtitle: "Les 10 titres emblématiques les plus écoutés aux États-Unis.",
+        scopeCaption: "10 titres chargés via API",
+        badgeLabel: "TOP 10 ÉTATS-UNIS"
+      },
+      italie: {
+        label: "Italie", flag: "🇮🇹", limit: 10, countryCode: "IT",
+        playlistIds: ["11634950604", "8987513382"],
+        fallbackQuery: "classici italia",
+        heroTitle: "L'Italie sur écoute.",
+        heroSubtitle: "Le Top 10 des morceaux les plus écoutés en Italie depuis leur sortie — pochettes HD, albums et dates de sortie.",
+        editionTag: "TOP 10 ITALIE · ALL-TIME",
+        editionTitle: "Les grands classiques italiens.",
+        chartTitle: "Top 10 Italie — Depuis leur sortie",
+        chartSubtitle: "Les 10 titres les plus écoutés en Italie depuis leur sortie.",
+        scopeCaption: "10 titres chargés via API",
+        badgeLabel: "TOP 10 ITALIE"
+      },
+      allemagne: {
+        label: "Allemagne", flag: "🇩🇪", limit: 10, countryCode: "DE",
+        playlistIds: ["9795023922", "11242422704"],
+        fallbackQuery: "german classics hits",
+        heroTitle: "L'Allemagne sur écoute.",
+        heroSubtitle: "Le Top 10 des morceaux les plus écoutés en Allemagne depuis leur sortie — pochettes HD, albums et dates de sortie.",
+        editionTag: "TOP 10 ALLEMAGNE · ALL-TIME",
+        editionTitle: "Les incontournables d'Allemagne.",
+        chartTitle: "Top 10 Allemagne — Depuis leur sortie",
+        chartSubtitle: "Les 10 titres les plus écoutés en Allemagne depuis leur sortie.",
+        scopeCaption: "10 titres chargés via API",
+        badgeLabel: "TOP 10 ALLEMAGNE"
+      },
+      espagne: {
+        label: "Espagne", flag: "🇪🇸", limit: 10, countryCode: "ES",
+        playlistIds: ["9185904182", "15833942681"],
+        fallbackQuery: "exitos espana clasicos",
+        heroTitle: "L'Espagne sur écoute.",
+        heroSubtitle: "Le Top 10 des morceaux les plus écoutés en Espagne depuis leur sortie — pochettes HD, albums et dates de sortie.",
+        editionTag: "TOP 10 ESPAGNE · ALL-TIME",
+        editionTitle: "Les grands classiques espagnols.",
+        chartTitle: "Top 10 Espagne — Depuis leur sortie",
+        chartSubtitle: "Les 10 titres les plus écoutés en Espagne depuis leur sortie.",
+        scopeCaption: "10 titres chargés via API",
+        badgeLabel: "TOP 10 ESPAGNE"
+      }
+    };
+
+    // =========================================================
+    // ÉTAT GLOBAL
+    // =========================================================
+    let currentRegion    = 'world';
+    let searchQuery      = '';
+    let sortMode         = 'rank'; // 'rank' | 'date'
+    let sortDirection    = 'asc';  // 'asc' | 'desc'
+    let currentTrack     = null;
+    let isPlaying        = false;
+    let currentVolume    = 0.75;
+    let currentActiveTab = 'classement';
+
+    let liveData         = {};
+    let favorites        = [];
+    let releaseCache     = {};
+    const trackRegistry  = {};
+
+    // =========================================================
+    // UTILITAIRES JSONP / RÉSEAU (SANS CLÉ API & SANS BLOCAGE CORS)
+    // =========================================================
+    let jsonpCounter = 0;
+
+    function fetchJsonp(url, timeoutMs = 9000) {
+      return new Promise((resolve, reject) => {
+        const cbName = `__hlJsonp_${Date.now()}_${++jsonpCounter}`;
+        const sep = url.includes('?') ? '&' : '?';
+        const script = document.createElement('script');
+        let done = false;
+
+        const cleanup = () => {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch(e) { window[cbName] = undefined; }
+        };
+
+        const timer = setTimeout(() => {
+          if (done) return;
+          done = true;
+          cleanup();
+          reject(new Error('JSONP timeout'));
+        }, timeoutMs);
+
+        window[cbName] = (data) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          cleanup();
+          reject(new Error('JSONP load error'));
+        };
+
+        script.src = `${url}${sep}output=jsonp&callback=${cbName}`;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function searchItunesTrack(title, artist, countryCode = 'US') {
+      const term = encodeURIComponent(`${title} ${artist}`.trim());
+      const url = `https://itunes.apple.com/search?term=${term}&entity=song&country=${countryCode}&limit=5`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const json = await res.json();
+        const results = json?.results || [];
+        if (!results.length) return null;
+
+        const cleanTitle = (title || '').toLowerCase().replace(/\(.*?\)|\[.*?\]/g, '').trim();
+        const exact = results.find(r =>
+          (r.trackName || '').toLowerCase().includes(cleanTitle) &&
+          !(r.trackName || '').toLowerCase().includes('remix')
+        ) || results[0];
+
+        return {
+          title: exact.trackName,
+          artist: exact.artistName,
+          album: exact.collectionName,
+          releaseDate: exact.releaseDate ? exact.releaseDate.slice(0, 10) : '',
+          coverUrl: exact.artworkUrl100 ? exact.artworkUrl100.replace('100x100bb', '600x600bb') : '',
+          previewUrl: exact.previewUrl || '',
+          itunesUrl: exact.trackViewUrl || '',
+          duration: exact.trackTimeMillis ? fmtMs(exact.trackTimeMillis) : ''
+        };
+      } catch(e) {
+        return null;
+      }
+    }
+
+    // =========================================================
+    // CACHE DES DATES DE SORTIE (LOCALSTORAGE)
+    // =========================================================
+    function loadReleaseCache() {
+      try {
+        releaseCache = JSON.parse(localStorage.getItem('hl_release_cache') || '{}');
+      } catch(e) {
+        releaseCache = {};
+      }
+    }
+
+    function saveReleaseCache() {
+      try {
+        localStorage.setItem('hl_release_cache', JSON.stringify(releaseCache));
+      } catch(e) {}
+    }
+
+    async function enrichReleaseDates(region, tracks) {
+      if (!tracks || !tracks.length) return;
+      const countryCode = (COUNTRY_META[region] || COUNTRY_META.world).countryCode || 'US';
+
+      // Collecte des pistes sans date de sortie en cache
+      const pending = tracks.filter(t => {
+        if (t.releaseDate) return false;
+        const cached = releaseCache[`alb_${t.albumId}`] || releaseCache[`trk_${t.id || t.uid}`];
+        if (cached) {
+          t.releaseDate = cached;
+          return false;
+        }
+        return true;
+      });
+
+      if (!pending.length) return;
+
+      // Enrichissement par lots de 5 pour rester fluide et rapide
+      const batchSize = 5;
+      for (let i = 0; i < pending.length; i += batchSize) {
+        const batch = pending.slice(i, i + batchSize);
+        await Promise.all(batch.map(async (track) => {
+          let relDate = '';
+
+          // 1. Lookup album Deezer (donne la date exacte de l'album sans risque d'homonyme)
+          if (track.albumId) {
+            if (releaseCache[`alb_${track.albumId}`]) {
+              relDate = releaseCache[`alb_${track.albumId}`];
+            } else {
+              try {
+                const alb = await fetchJsonp(`https://api.deezer.com/album/${track.albumId}`);
+                if (alb && alb.release_date && !alb.error) {
+                  relDate = alb.release_date;
+                }
+              } catch(e) {}
+            }
+          }
+
+          // 2. Fallback iTunes Search API si Deezer n'a pas la date
+          if (!relDate) {
+            const it = await searchItunesTrack(track.title, track.artist, countryCode);
+            if (it) {
+              if (it.releaseDate) relDate = it.releaseDate;
+              if (!track.itunesUrl && it.itunesUrl) track.itunesUrl = it.itunesUrl;
+              if (!track.previewUrl && it.previewUrl) track.previewUrl = it.previewUrl;
+              if (!track.coverFallback && it.coverUrl) track.coverFallback = it.coverUrl;
+            }
+          }
+
+          if (relDate) {
+            track.releaseDate = relDate;
+            if (track.albumId) releaseCache[`alb_${track.albumId}`] = relDate;
+            releaseCache[`trk_${track.id || track.uid}`] = relDate;
+          }
+        }));
+
+        saveReleaseCache();
+        if (currentRegion === region && currentActiveTab === 'classement') {
+          renderAll();
+        }
+        if (i + batchSize < pending.length) {
+          await new Promise(r => setTimeout(r, 120));
+        }
+      }
+    }
+
+    // =========================================================
+    // RÉCUPÉRATION DES CLASSEMENTS (DEEZER & ITUNES API)
+    // =========================================================
+    async function fetchRegionChart(region, forceRefresh = false) {
+      const meta = COUNTRY_META[region] || COUNTRY_META.world;
+      const limit = meta.limit || 10;
+      const cacheKey = `hl_v6_chart_${region}_${limit}`;
+
+      if (!forceRefresh) {
+        try {
+          const cached = sessionStorage.getItem(cacheKey);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              parsed.forEach(t => {
+                if (!t.releaseDate) {
+                  t.releaseDate = releaseCache[`alb_${t.albumId}`] || releaseCache[`trk_${t.id || t.uid}`] || '';
+                }
+                registerTrack(t);
+              });
+              liveData[region] = parsed;
+              enrichReleaseDates(region, parsed);
+              return parsed;
+            }
+          }
+        } catch(e) {}
+      }
+
+      showLoadingSkeleton(true);
+      let tracks = [];
+
+      // 1. Playlists historiques via Deezer API (JSONP)
+      for (const pid of meta.playlistIds) {
+        try {
+          const res = await fetchJsonp(`https://api.deezer.com/playlist/${pid}/tracks?limit=${limit}`);
+          const items = res?.data || [];
+          if (items.length > 0) {
+            tracks = items.slice(0, limit).map((item, idx) => {
+              const uid = `${region}_dz_${item.id}`;
+              const albumId = item.album?.id || '';
+              const rel = releaseCache[`alb_${albumId}`] || releaseCache[`trk_${item.id}`] || '';
+              const track = {
+                uid,
+                id: item.id,
+                rank: idx + 1,
+                title: item.title || 'Titre inconnu',
+                artist: item.artist?.name || 'Artiste inconnu',
+                album: item.album?.title || 'Single',
+                albumId: albumId,
+                coverUrl: item.album?.cover_big || item.album?.cover_medium || item.album?.cover_xl || '',
+                coverFallback: '',
+                previewUrl: item.preview || '',
+                duration: fmtSec(item.duration || 210),
+                releaseDate: rel,
+                deezerUrl: item.link || `https://www.deezer.com/track/${item.id}`,
+                itunesUrl: ''
+              };
+              registerTrack(track);
+              return track;
+            });
+            break;
+          }
+        } catch(err) {
+          console.warn(`Playlist Deezer ${pid} indisponible, essai suivant...`, err);
+        }
+      }
+
+      // 2. Fallback iTunes Search API si Deezer est inaccessible
+      if (!tracks.length) {
+        try {
+          const q = encodeURIComponent(meta.fallbackQuery || 'greatest hits');
+          const res = await fetch(`https://itunes.apple.com/search?term=${q}&entity=song&country=${meta.countryCode}&limit=${limit}`);
+          if (res.ok) {
+            const data = await res.json();
+            const items = data?.results || [];
+            tracks = items.slice(0, limit).map((item, idx) => {
+              const uid = `${region}_it_${item.trackId}`;
+              const rel = item.releaseDate ? item.releaseDate.slice(0, 10) : '';
+              const track = {
+                uid,
+                id: item.trackId,
+                rank: idx + 1,
+                title: item.trackName || 'Titre inconnu',
+                artist: item.artistName || 'Artiste inconnu',
+                album: item.collectionName || 'Single',
+                albumId: '',
+                coverUrl: item.artworkUrl100 ? item.artworkUrl100.replace('100x100bb', '600x600bb') : '',
+                coverFallback: '',
+                previewUrl: item.previewUrl || '',
+                duration: item.trackTimeMillis ? fmtMs(item.trackTimeMillis) : '3:30',
+                releaseDate: rel,
+                deezerUrl: '',
+                itunesUrl: item.trackViewUrl || ''
+              };
+              if (rel) releaseCache[`trk_${item.trackId}`] = rel;
+              registerTrack(track);
+              return track;
+            });
+            saveReleaseCache();
+          }
+        } catch(err) {
+          console.warn('Erreur fallback iTunes:', err);
+        }
+      }
+
+      if (tracks.length > 0) {
+        liveData[region] = tracks;
+        try { sessionStorage.setItem(cacheKey, JSON.stringify(tracks)); } catch(e) {}
+        updateApiBadge(true);
+        enrichReleaseDates(region, tracks);
+      } else {
+        updateApiBadge(false);
+        toast('Impossible de joindre les APIs musicales pour le moment.', 'error');
+      }
+
+      showLoadingSkeleton(false);
+      return tracks;
+    }
+
+    function registerTrack(track) {
+      if (track && track.uid) {
+        trackRegistry[track.uid] = track;
+      }
+    }
+
+    function getTrackByUid(uid) {
+      return trackRegistry[uid] || favorites.find(f => f.uid === uid) || null;
+    }
+
+    function currentTracks() {
+      return liveData[currentRegion] || [];
+    }
+
+    function updateApiBadge(connected) {
+      const label = qs('#apiStatusLabel');
+      if (label) {
+        label.textContent = connected ? 'API Deezer & iTunes' : 'API Hors-Ligne';
+        label.className = connected ? 'text-[#c4b5fd] font-medium' : 'text-amber-400 font-medium';
+      }
+    }
+
+    // =========================================================
+    // SYSTÈME DE FAVORIS + BADGE NOTIFICATION ROUGE
+    // =========================================================
+    let unseenFavCount = 0;
+
+    function getFavoritesStorageKey() {
+      return currentUser ? `hl_favorites_user_${currentUser.id}` : 'hl_favorites_v2';
+    }
+
+    function getUnseenFavStorageKey() {
+      return currentUser ? `hl_unseen_fav_user_${currentUser.id}` : 'hl_unseen_fav_guest';
+    }
+
+    function loadFavorites() {
+      try {
+        const key = getFavoritesStorageKey();
+        const raw = localStorage.getItem(key);
+        favorites = JSON.parse(raw || (!currentUser ? localStorage.getItem('hl_favorites') : null) || '[]');
+        favorites.forEach((f, i) => {
+          if (!f.uid) f.uid = `fav_${f.id || i}`;
+          registerTrack(f);
+        });
+        unseenFavCount = parseInt(localStorage.getItem(getUnseenFavStorageKey()) || '0', 10) || 0;
+        if (currentActiveTab === 'favoris') unseenFavCount = 0;
+      } catch(e) {
+        favorites = [];
+        unseenFavCount = 0;
+      }
+      updateFavoritesBadge();
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem(getFavoritesStorageKey(), JSON.stringify(favorites));
+        localStorage.setItem(getUnseenFavStorageKey(), String(unseenFavCount));
+      } catch(e) {}
+    }
+
+    function markFavoritesSeen() {
+      if (unseenFavCount !== 0) {
+        unseenFavCount = 0;
+        saveFavorites();
+      }
+      updateFavoritesBadge();
+    }
+
+    function getTrackKey(t) {
+      if (!t) return '';
+      return `${(t.title || '').trim().toLowerCase()}::${(t.artist || '').trim().toLowerCase()}`;
+    }
+
+    function isFavorite(track) {
+      if (!track) return false;
+      const k = getTrackKey(track);
+      return favorites.some(f => getTrackKey(f) === k);
+    }
+
+    function toggleFavoriteByUid(uid) {
+      const track = getTrackByUid(uid);
+      if (track) toggleFavorite(track);
+    }
+
+    function toggleFavorite(track) {
+      if (!track) return;
+      const k = getTrackKey(track);
+      const idx = favorites.findIndex(f => getTrackKey(f) === k);
+      if (idx !== -1) {
+        favorites.splice(idx, 1);
+        if (unseenFavCount > 0) unseenFavCount = Math.max(0, unseenFavCount - 1);
+        if (favorites.length === 0) unseenFavCount = 0;
+        toast(`"${track.title}" retiré des favoris`, 'info');
+      } else {
+        const favEntry = {
+          uid: track.uid || `fav_${Date.now()}`,
+          id: track.id || Date.now(),
+          rank: track.rank,
+          title: track.title,
+          artist: track.artist,
+          album: track.album || 'Single',
+          albumId: track.albumId || '',
+          coverUrl: track.coverUrl,
+          coverFallback: track.coverFallback || '',
+          previewUrl: track.previewUrl || '',
+          duration: track.duration || '3:30',
+          releaseDate: track.releaseDate || '',
+          deezerUrl: track.deezerUrl || '',
+          itunesUrl: track.itunesUrl || '',
+          addedAt: Date.now()
+        };
+        registerTrack(favEntry);
+        favorites.push(favEntry);
+        if (currentActiveTab !== 'favoris') {
+          unseenFavCount += 1;
+        }
+        toast(`"${track.title}" ajouté aux favoris ♥`, 'success');
+      }
+      saveFavorites();
+      updateFavoritesBadge();
+      renderAll();
+      renderFavorites();
+      updateMiniPlayerFavButton();
+    }
+
+    function updateFavoritesBadge() {
+      const count = currentActiveTab === 'favoris' ? 0 : Math.max(0, unseenFavCount);
+      const b = qs('#navFavBadge'), mb = qs('#mNavFavBadge');
+      if (b) {
+        b.textContent = count > 99 ? '99+' : count;
+        b.classList.toggle('hidden', count === 0);
+      }
+      if (mb) {
+        mb.textContent = count > 99 ? '99+' : count;
+        mb.classList.toggle('hidden', count === 0);
+      }
+    }
+
+    function updateMiniPlayerFavButton() {
+      const btn = qs('#playerFavBtn');
+      if (!btn || !currentTrack) return;
+      const fav = isFavorite(currentTrack);
+      btn.className = `w-8 h-8 rounded-full hover:bg-white/[0.06] flex items-center justify-center transition ${fav ? 'text-[#ec4899]' : 'text-slate-400 hover:text-white'}`;
+      btn.title = fav ? 'Retirer des favoris' : 'Ajouter aux favoris';
+    }
+
+    function renderFavorites() {
+      const tbody = qs('#favTableBody');
+      const empty = qs('#favEmptyState');
+      const container = qs('#favTableContainer');
+      const badge = qs('#favCountHeaderBadge');
+
+      if (badge) {
+        badge.textContent = `${favorites.length} favori${favorites.length > 1 ? 's' : ''}`;
+      }
+
+      if (!favorites.length) {
+        if (tbody) tbody.innerHTML = '';
+        if (empty) empty.classList.remove('hidden');
+        if (container) container.classList.add('hidden');
+        return;
+      }
+
+      if (empty) empty.classList.add('hidden');
+      if (container) container.classList.remove('hidden');
+
+      if (tbody) {
+        tbody.innerHTML = favorites.map((track, idx) => {
+          registerTrack(track);
+          const isActive = currentTrack && getTrackKey(currentTrack) === getTrackKey(track);
+          return `
+            <tr class="hover:bg-[#1a2338] transition group">
+              <td class="py-3 pl-5 pr-3 tabular-nums text-slate-500 font-medium">${padRank(idx + 1)}</td>
+              <td class="py-3 px-3">
+                <div class="flex items-center gap-3.5 cursor-pointer" onclick="playTrackByUid('${escAttr(track.uid)}')">
+                  <div class="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-white/[0.08] relative bg-[#0b0f19]">
+                    ${renderCover(track)}
+                    <div class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
+                      <svg class="w-4 h-4 text-[#a78bfa] fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-semibold truncate max-w-[180px] sm:max-w-[260px] transition ${isActive ? 'text-[#a78bfa]' : 'text-white group-hover:text-[#a78bfa]'}">${escHtml(track.title)}</p>
+                    <p class="text-[11px] text-slate-400 truncate max-w-[180px] sm:max-w-[260px]">${escHtml(track.artist)}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-3 text-slate-400 hidden md:table-cell truncate max-w-[190px]">${escHtml(track.album || 'Single')}</td>
+              <td class="py-3 px-3 text-right font-medium text-slate-200 tabular-nums">${escHtml(formatReleaseDate(track.releaseDate))}</td>
+              <td class="py-3 px-3 text-right text-slate-400 hidden sm:table-cell tabular-nums">${escHtml(track.duration || '3:30')}</td>
+              <td class="py-3 pl-3 pr-5 text-right tabular-nums">
+                <div class="inline-flex items-center justify-end gap-2">
+                  <button onclick="toggleFavoriteByUid('${escAttr(track.uid)}')"
+                    class="w-8 h-8 rounded-full hover:bg-rose-500/10 text-[#ec4899] flex items-center justify-center transition" title="Retirer des favoris">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  </button>
+                  <button onclick="openTrackDetailByUid('${escAttr(track.uid)}')"
+                    class="w-7 h-7 rounded-full hover:bg-white/[0.08] text-slate-400 hover:text-white flex items-center justify-center transition" title="Détails">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>`;
+        }).join('');
+      }
+    }
+
+    function playAllFavorites() {
+      if (favorites.length > 0) {
+        playTrack(favorites[0]);
+      } else {
+        toast('Aucun morceau dans vos favoris.', 'info');
+      }
+    }
+
+    function clearAllFavorites() {
+      if (!favorites.length) return;
+      if (confirm('Voulez-vous vraiment vider votre liste de favoris ?')) {
+        favorites = [];
+        unseenFavCount = 0;
+        saveFavorites();
+        updateFavoritesBadge();
+        renderFavorites();
+        renderAll();
+        updateMiniPlayerFavButton();
+        toast('Favoris réinitialisés.', 'info');
+      }
+    }
+
+    // =========================================================
+    // LECTEUR AUDIO (EXTRAIT DEEZER + FALLBACK ITUNES LIVE)
+    // =========================================================
+    let audioFallbackAttempted = false;
+
+    function setupAudio() {
+      const a = qs('#htmlAudioPlayer');
+      if (!a) return;
+      a.volume = currentVolume;
+
+      a.addEventListener('timeupdate', () => {
+        if (!a.duration) return;
+        const pct = (a.currentTime / a.duration) * 100;
+        qs('#playerProgress').style.width = `${pct}%`;
+        qs('#playerTime').textContent = `${fmtSec(a.currentTime)} / ${fmtSec(a.duration)}`;
+      });
+
+      a.addEventListener('ended', () => {
+        isPlaying = false;
+        updatePlayUI();
+        renderAll();
+        playAdjacentTrack(1);
+      });
+
+      a.addEventListener('error', async () => {
+        if (currentTrack && !audioFallbackAttempted) {
+          audioFallbackAttempted = true;
+          await tryItunesAudioFallback(currentTrack);
+        } else {
+          isPlaying = false;
+          updatePlayUI();
+          qs('#playerSourceBadge').textContent = 'Extrait indisponible';
+        }
+      });
+    }
+
+    async function tryItunesAudioFallback(track) {
+      const a = qs('#htmlAudioPlayer');
+      const badge = qs('#playerSourceBadge');
+      if (badge) badge.textContent = 'Recherche iTunes...';
+
+      const countryCode = (COUNTRY_META[currentRegion] || COUNTRY_META.world).countryCode || 'US';
+      const it = await searchItunesTrack(track.title, track.artist, countryCode);
+      if (it && it.previewUrl) {
+        track.previewUrl = it.previewUrl;
+        if (!track.itunesUrl && it.itunesUrl) track.itunesUrl = it.itunesUrl;
+        if (!track.releaseDate && it.releaseDate) track.releaseDate = it.releaseDate;
+
+        const extLink = qs('#playerExternalLink');
+        if (extLink && track.itunesUrl) extLink.href = track.itunesUrl;
+
+        try {
+          a.src = it.previewUrl;
+          await a.play();
+          isPlaying = true;
+          if (badge) badge.textContent = 'Extrait iTunes (30s)';
+          updatePlayUI();
+          return;
+        } catch(e) {}
+      }
+
+      isPlaying = false;
+      updatePlayUI();
+      if (badge) badge.textContent = 'Extrait indisponible';
+      toast('Extrait audio indisponible pour ce titre.', 'info');
+    }
+
+    function playTrackByUid(uid) {
+      const track = getTrackByUid(uid);
+      if (track) playTrack(track);
+    }
+
+    async function playTrack(track) {
+      const a = qs('#htmlAudioPlayer');
+      if (currentTrack && getTrackKey(currentTrack) === getTrackKey(track)) {
+        togglePlayPause();
+        return;
+      }
+
+      currentTrack = track;
+      audioFallbackAttempted = false;
+      isPlaying = true;
+
+      qs('#miniPlayer').classList.remove('hidden');
+      qs('#playerCover').innerHTML = renderCover(track, 'w-11 h-11');
+      qs('#playerTitle').textContent = track.title;
+      qs('#playerArtist').textContent = `${track.artist} · ${track.album || 'Single'}`;
+      qs('#playerTime').textContent = '0:00 / 0:30';
+      qs('#playerProgress').style.width = '0%';
+
+      const badge = qs('#playerSourceBadge');
+      badge.textContent = 'Extrait 30s';
+      badge.classList.remove('hidden');
+
+      const extLink = qs('#playerExternalLink');
+      if (extLink) {
+        extLink.href = track.itunesUrl || track.deezerUrl || '#';
+      }
+
+      updateMiniPlayerFavButton();
+      updatePlayUI();
+      renderAll();
+
+      if (track.previewUrl) {
+        try {
+          a.src = track.previewUrl;
+          await a.play();
+          badge.textContent = track.previewUrl.includes('itunes.apple.com') ? 'Extrait iTunes (30s)' : 'Extrait Deezer (30s)';
+        } catch(err) {
+          audioFallbackAttempted = true;
+          await tryItunesAudioFallback(track);
+        }
+      } else {
+        audioFallbackAttempted = true;
+        await tryItunesAudioFallback(track);
+      }
+    }
+
+    function togglePlayPause() {
+      const a = qs('#htmlAudioPlayer');
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        if (a.src && a.paused) {
+          a.play().catch(() => {
+            if (currentTrack && !audioFallbackAttempted) {
+              audioFallbackAttempted = true;
+              tryItunesAudioFallback(currentTrack);
+            }
+          });
+        }
+      } else {
+        a.pause();
+      }
+      updatePlayUI();
+      renderAll();
+    }
+
+    function updatePlayUI() {
+      const pauseIcon = qs('#iconPause');
+      const playIcon  = qs('#iconPlay');
+      const eq        = qs('#playerEq');
+
+      if (pauseIcon && playIcon) {
+        pauseIcon.classList.toggle('hidden', !isPlaying);
+        playIcon.classList.toggle('hidden', isPlaying);
+      }
+      if (eq) {
+        eq.style.opacity = isPlaying ? '1' : '0.2';
+      }
+    }
+
+    function closePlayer() {
+      const a = qs('#htmlAudioPlayer');
+      a.pause();
+      isPlaying = false;
+      currentTrack = null;
+      qs('#miniPlayer').classList.add('hidden');
+      renderAll();
+    }
+
+    function seekAudio(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const a = qs('#htmlAudioPlayer');
+      if (a.duration) {
+        a.currentTime = pct * a.duration;
+      }
+    }
+
+    function updateVolume(val) {
+      currentVolume = val / 100;
+      const a = qs('#htmlAudioPlayer');
+      if (a) a.volume = currentVolume;
+    }
+
+    function playAdjacentTrack(dir) {
+      if (!currentTrack) return;
+      const list = (currentActiveTab === 'favoris') ? favorites : currentTracks();
+      if (!list || !list.length) return;
+      const k = getTrackKey(currentTrack);
+      const idx = list.findIndex(t => getTrackKey(t) === k);
+      if (idx === -1) {
+        playTrack(list[0]);
+        return;
+      }
+      let nextIdx = idx + dir;
+      if (nextIdx >= list.length) nextIdx = 0;
+      if (nextIdx < 0) nextIdx = list.length - 1;
+      playTrack(list[nextIdx]);
+    }
+
+    // =========================================================
+    // RENDU DES POCHETTES
+    // =========================================================
+    function renderCover(track, sz = 'w-full h-full') {
+      const url = track?.coverUrl || track?.coverFallback;
+      const safeTitle = escAttr(track?.title || '');
+
+      if (url) {
+        return `
+          <div class="${sz} relative overflow-hidden bg-[#161e31] rounded-lg">
+            <img src="${escAttr(url)}" alt="${safeTitle}"
+              loading="lazy" decoding="async"
+              class="${sz} object-cover relative z-10 transition duration-300 group-hover:scale-105"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden ${sz} absolute inset-0 z-0 flex items-center justify-center bg-gradient-to-br from-[#8b5cf6]/25 to-slate-900">
+              <svg class="w-5 h-5 text-[#a78bfa]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
+            </div>
+          </div>`;
+      }
+
+      return `
+        <div class="${sz} relative overflow-hidden bg-gradient-to-br from-[#8b5cf6]/25 via-slate-800 to-slate-900 rounded-lg flex items-center justify-center">
+          <svg class="w-5 h-5 text-[#a78bfa]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
+        </div>`;
+    }
+
+    // =========================================================
+    // FORMATTERS & SÉCURITÉ HTML
+    // =========================================================
+    function escHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escAttr(str) {
+      return escHtml(str);
+    }
+
+    function padRank(r) { return String(r).padStart(2, '0'); }
+
+    function fmtSec(s) {
+      const m = Math.floor((s || 0) / 60);
+      const sec = Math.floor((s || 0) % 60);
+      return `${m}:${String(sec).padStart(2, '0')}`;
+    }
+
+    function fmtMs(ms) {
+      return fmtSec(Math.round((ms || 0) / 1000));
+    }
+
+    function formatReleaseDate(iso) {
+      if (!iso) return '—';
+      const clean = String(iso).slice(0, 10);
+      const m = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) {
+        if (m[2] === '00' || m[3] === '00') return m[1];
+        return `${m[3]}/${m[2]}/${m[1]}`;
+      }
+      const y = clean.match(/^(\d{4})/);
+      return y ? y[1] : clean;
+    }
+
+    function formatReleaseDateLong(iso) {
+      if (!iso) return 'Non renseignée';
+      const clean = String(iso).slice(0, 10);
+      const m = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m && m[2] !== '00' && m[3] !== '00') {
+        const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        if (!isNaN(d.getTime())) {
+          return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+      }
+      return formatReleaseDate(iso);
+    }
+
+    // =========================================================
+    // RENDU DES SECTIONS
+    // =========================================================
+    function setSortMode(mode) {
+      if (sortMode === mode) {
+        sortDirection = (sortDirection === 'asc') ? 'desc' : 'asc';
+      } else {
+        sortMode = mode;
+        sortDirection = (mode === 'rank') ? 'asc' : 'desc';
+      }
+
+      const rankArrow = qs('#sortRankArrow');
+      const dateArrow = qs('#sortDateArrow');
+      if (sortMode === 'rank') {
+        rankArrow.textContent = sortDirection === 'asc' ? '↑' : '↓';
+        rankArrow.className = 'text-[#a78bfa]';
+        dateArrow.textContent = '↕';
+        dateArrow.className = 'text-slate-600';
+      } else {
+        dateArrow.textContent = sortDirection === 'desc' ? '↓' : '↑';
+        dateArrow.className = 'text-[#a78bfa]';
+        rankArrow.textContent = '↕';
+        rankArrow.className = 'text-slate-600';
+      }
+
+      renderAll();
+    }
+
+    function renderAll() {
+      const meta = COUNTRY_META[currentRegion] || COUNTRY_META.world;
+      const tracks = currentTracks();
+
+      // Hero
+      qs('#heroTitle').textContent        = meta.heroTitle;
+      qs('#heroSubtitle').textContent     = meta.heroSubtitle;
+      qs('#heroEditionTag').textContent   = meta.editionTag;
+      qs('#heroEditionTitle').textContent = meta.editionTitle;
+
+      // Chart table header
+      qs('#chartTitle').textContent    = meta.chartTitle;
+      qs('#chartSubtitle').textContent = meta.chartSubtitle;
+      qs('#chartBadge').textContent    = meta.badgeLabel;
+      qs('#scopeCaption').textContent  = meta.scopeCaption;
+
+      // Filtrage recherche
+      let rows = [...tracks];
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        rows = rows.filter(t =>
+          (t.title || '').toLowerCase().includes(q) ||
+          (t.artist || '').toLowerCase().includes(q) ||
+          (t.album || '').toLowerCase().includes(q)
+        );
+      }
+
+      // Tri
+      rows.sort((a, b) => {
+        if (sortMode === 'date') {
+          const da = a.releaseDate || '';
+          const db = b.releaseDate || '';
+          if (!da && !db) return a.rank - b.rank;
+          if (!da) return 1;
+          if (!db) return -1;
+          return sortDirection === 'desc' ? db.localeCompare(da) : da.localeCompare(db);
+        }
+        return sortDirection === 'asc' ? (a.rank - b.rank) : (b.rank - a.rank);
+      });
+
+      renderPodium(tracks.slice(0, 3));
+      renderTable(rows, tracks.length);
+    }
+
+    function renderPodium(top3) {
+      const grid = qs('#podiumGrid');
+      if (!top3.length) {
+        grid.innerHTML = '<p class="text-slate-500 text-xs col-span-3 py-6 text-center">Chargement du classement en cours...</p>';
+        return;
+      }
+
+      grid.innerHTML = top3.map((track, idx) => {
+        registerTrack(track);
+        const isFirst = idx === 0;
+        const cardClass = isFirst
+          ? 'podium-first-card border rounded-2xl p-4 sm:p-5 flex items-center gap-4 transition duration-200 cursor-pointer group relative'
+          : 'bg-[#131a2b] hover:bg-[#1a2338] border border-[#222d47] hover:border-[#8b5cf6]/45 rounded-2xl p-4 sm:p-5 flex items-center gap-4 transition duration-200 cursor-pointer group relative';
+        const rankColor = isFirst ? 'text-[#c4b5fd] font-extrabold' : 'text-slate-500 font-bold';
+        const playing = currentTrack && getTrackKey(currentTrack) === getTrackKey(track) && isPlaying;
+        const fav = isFavorite(track);
+        const relLabel = track.releaseDate ? formatReleaseDate(track.releaseDate) : 'En cours...';
+
+        return `
+          <div onclick="playTrackByUid('${escAttr(track.uid)}')" class="${cardClass}">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden shrink-0 shadow-lg border border-white/[0.08] relative bg-[#0b0f19]">
+              ${renderCover(track)}
+              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
+                <svg class="w-6 h-6 text-white fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xl sm:text-2xl font-extrabold leading-none ${rankColor}">${padRank(track.rank)}</span>
+                <button onclick="event.stopPropagation(); toggleFavoriteByUid('${escAttr(track.uid)}')"
+                  class="w-7 h-7 rounded-full bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center transition ${fav ? 'text-[#ec4899]' : 'text-slate-400 hover:text-white'}"
+                  title="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}">
+                  <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </button>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-white truncate group-hover:text-[#c4b5fd] transition">${escHtml(track.title)}</h3>
+              <p class="text-xs text-slate-400 truncate mt-0.5">${escHtml(track.artist)}</p>
+              <div class="mt-3 pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[11px] font-semibold text-slate-200 truncate">${escHtml(track.album || 'Single')}</p>
+                  <p class="text-[10px] text-slate-500">Sortie : ${escHtml(relLabel)}</p>
+                </div>
+                <button onclick="event.stopPropagation(); openTrackDetailByUid('${escAttr(track.uid)}')"
+                  class="text-[10px] text-slate-400 hover:text-white px-2 py-1 rounded bg-white/[0.04] hover:bg-white/[0.1] transition shrink-0">
+                  Infos
+                </button>
+              </div>
+            </div>
+            <button aria-label="Écouter ${escAttr(track.title)}"
+              class="self-end w-8 h-8 sm:w-9 sm:h-9 rounded-full hitlyst-play-btn hover:scale-105 active:scale-95 text-white flex items-center justify-center shrink-0 transition">
+              ${playing
+                ? '<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+                : '<svg class="w-3.5 h-3.5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'}
+            </button>
+          </div>`;
+      }).join('');
+    }
+
+    function renderTable(rows, total) {
+      const tbody = qs('#chartTableBody');
+      const empty = qs('#emptySearchState');
+      qs('#countBadge').textContent = `${rows.length} titre${rows.length > 1 ? 's' : ''}`;
+      qs('#tableFooterRight').textContent = `${rows.length} / ${total} titres`;
+
+      if (!rows.length) {
+        tbody.innerHTML = '';
+        if (total > 0) empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      tbody.innerHTML = rows.map(track => {
+        registerTrack(track);
+        const isRank1   = track.rank === 1;
+        const isActive  = currentTrack && getTrackKey(currentTrack) === getTrackKey(track);
+        const rowClass  = isRank1
+          ? 'bg-gradient-to-r from-[#8b5cf6]/[0.12] via-[#3b82f6]/[0.08] to-transparent hover:from-[#8b5cf6]/[0.18] hover:via-[#3b82f6]/[0.14]'
+          : 'hover:bg-[#1a2338]';
+        const rankClass = isRank1
+          ? 'text-[#c4b5fd] font-extrabold text-base'
+          : track.rank <= 3 ? 'text-[#a78bfa] font-bold' : 'text-slate-500 font-medium';
+        const fav = isFavorite(track);
+        const relDisplay = track.releaseDate ? formatReleaseDate(track.releaseDate) : '...';
+
+        return `
+          <tr class="${rowClass} transition group">
+            <td class="py-3 pl-5 pr-3 tabular-nums ${rankClass}">${padRank(track.rank)}</td>
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-3.5 cursor-pointer" onclick="playTrackByUid('${escAttr(track.uid)}')">
+                <div class="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-white/[0.08] relative bg-[#0b0f19]">
+                  ${renderCover(track)}
+                  <div class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
+                    <svg class="w-4 h-4 text-[#c4b5fd] fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+                <div class="min-w-0">
+                  <p class="font-semibold truncate max-w-[180px] sm:max-w-[260px] transition ${isActive ? 'text-[#c4b5fd]' : 'text-white group-hover:text-[#c4b5fd]'}">${escHtml(track.title)}</p>
+                  <p class="text-[11px] text-slate-400 truncate max-w-[180px] sm:max-w-[260px]">${escHtml(track.artist)}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-3 text-slate-400 hidden md:table-cell truncate max-w-[200px]">${escHtml(track.album || 'Single')}</td>
+            <td class="py-3 px-3 text-right font-medium text-slate-200 tabular-nums">${escHtml(relDisplay)}</td>
+            <td class="py-3 px-3 text-right text-slate-400 hidden sm:table-cell tabular-nums">${escHtml(track.duration || '3:30')}</td>
+            <td class="py-3 pl-3 pr-5 text-right tabular-nums">
+              <div class="inline-flex items-center justify-end gap-1.5 text-slate-400">
+                <button onclick="event.stopPropagation(); toggleFavoriteByUid('${escAttr(track.uid)}')"
+                  class="w-7 h-7 rounded-full hover:bg-white/[0.08] flex items-center justify-center transition ${fav ? 'text-[#ec4899]' : 'text-slate-500 hover:text-[#ec4899]'}"
+                  title="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
+                <button onclick="openTrackDetailByUid('${escAttr(track.uid)}')"
+                  class="w-7 h-7 rounded-full hover:bg-white/[0.08] hover:text-white flex items-center justify-center transition" title="Détails du morceau">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle>
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    // =========================================================
+    // NAVIGATION & ONGLETS
+    // =========================================================
+    function switchTab(id) {
+      currentActiveTab = id;
+      ['classement','favoris','decouvertes','apropos'].forEach(v => {
+        const view = qs(`#view-${v}`), nav = qs(`#nav-${v}`), ind = qs(`#nav-indicator-${v}`), mnav = qs(`#m-nav-${v}`);
+        if (v === id) {
+          if (view) view.classList.remove('hidden');
+          if (nav) nav.className = 'text-white relative py-5 transition font-semibold flex items-center gap-1.5';
+          if (ind) ind.classList.remove('hidden');
+          if (mnav) mnav.className = 'text-[#a78bfa] font-semibold py-1 flex items-center gap-1';
+        } else {
+          if (view) view.classList.add('hidden');
+          if (nav) nav.className = 'text-slate-400 hover:text-white relative py-5 transition flex items-center gap-1.5';
+          if (ind) ind.classList.add('hidden');
+          if (mnav) mnav.className = 'text-slate-400 py-1 flex items-center gap-1';
+        }
+      });
+      if (id === 'favoris') {
+        markFavoritesSeen();
+        renderFavorites();
+      }
+      if (id === 'classement') renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetToWorld() { selectRegion('world'); switchTab('classement'); }
+    function handleSearch(v) { searchQuery = v || ''; qs('#clearSearchBtn').classList.toggle('hidden', !v.trim()); renderAll(); }
+    function clearSearch() { searchQuery = ''; qs('#searchInput').value = ''; qs('#clearSearchBtn').classList.add('hidden'); renderAll(); }
+    function jumpToCountryFromDiscover(c) { selectRegion(c); switchTab('classement'); }
+
+    function activateCountryMode() {
+      if (currentRegion === 'world') selectRegion('france');
+      else toggleCountryDropdown();
+    }
+
+    async function selectRegion(region) {
+      currentRegion = region;
+      sortMode = 'rank';
+      sortDirection = 'asc';
+      const rankArrow = qs('#sortRankArrow');
+      const dateArrow = qs('#sortDateArrow');
+      if (rankArrow) { rankArrow.textContent = '↑'; rankArrow.className = 'text-[#a78bfa]'; }
+      if (dateArrow) { dateArrow.textContent = '↕'; dateArrow.className = 'text-slate-600'; }
+
+      closeDropdown();
+      updateRegionUI();
+      if (!liveData[region] || liveData[region].length === 0) {
+        await fetchRegionChart(region);
+      }
+      renderAll();
+    }
+
+    function updateRegionUI() {
+      const isWorld = (currentRegion === 'world');
+      const bWorld = qs('#btnModeWorld');
+      const bCountry = qs('#btnModeCountry');
+      if (bWorld && bCountry) {
+        if (isWorld) {
+          bWorld.className = 'px-4 py-2 rounded-full text-xs font-semibold transition flex items-center gap-2 bg-[#8b5cf6]/15 text-[#c4b5fd] border border-[#8b5cf6]/45';
+          bCountry.className = 'px-4 py-2 rounded-full text-xs font-medium transition flex items-center gap-2 bg-[#131a2b] text-slate-400 hover:text-white border border-[#222d47]';
+        } else {
+          bWorld.className = 'px-4 py-2 rounded-full text-xs font-medium transition flex items-center gap-2 bg-[#131a2b] text-slate-400 hover:text-white border border-[#222d47]';
+          bCountry.className = 'px-4 py-2 rounded-full text-xs font-semibold transition flex items-center gap-2 bg-[#8b5cf6]/15 text-[#c4b5fd] border border-[#8b5cf6]/45';
+        }
+      }
+
+      const meta = COUNTRY_META[currentRegion] || COUNTRY_META.world;
+      const label = qs('#countryDropdownLabel');
+      if (label) {
+        label.innerHTML = `<span>${meta.flag}</span><span>${meta.label} · Top ${meta.limit}</span>`;
+      }
+
+      qsa('.country-option').forEach(btn => {
+        const r = btn.getAttribute('data-region');
+        const check = btn.querySelector('.check-icon');
+        if (check) check.classList.toggle('hidden', r !== currentRegion);
+      });
+    }
+
+    function toggleCountryDropdown(e) {
+      if (e) e.stopPropagation();
+      const m = qs('#countryDropdownMenu'), ch = qs('#countryChevron'), b = qs('#countryDropdownBtn');
+      const open = !m.classList.contains('hidden');
+      if (open) closeDropdown();
+      else { m.classList.remove('hidden'); ch.classList.add('rotate-180'); b.setAttribute('aria-expanded','true'); }
+    }
+
+    function closeDropdown() {
+      qs('#countryDropdownMenu')?.classList.add('hidden');
+      qs('#countryChevron')?.classList.remove('rotate-180');
+      qs('#countryDropdownBtn')?.setAttribute('aria-expanded','false');
+    }
+
+    async function refreshCurrentRegion() {
+      const meta = COUNTRY_META[currentRegion] || COUNTRY_META.world;
+      const icon = qs('#refreshIcon'), label = qs('#refreshLabel');
+      if (icon) icon.classList.add('spin');
+      if (label) label.textContent = 'Actualisation...';
+      try { sessionStorage.removeItem(`hl_v6_chart_${currentRegion}_${meta.limit}`); } catch(e) {}
+      liveData[currentRegion] = null;
+      await fetchRegionChart(currentRegion, true);
+      if (icon) icon.classList.remove('spin');
+      if (label) label.textContent = 'Actualiser';
+      renderAll();
+      toast(`Top ${meta.limit} ${meta.label} actualisé via API ✓`, 'success');
+    }
+
+    function showLoadingSkeleton(show) {
+      qs('#loadingSkeleton')?.classList.toggle('hidden', !show);
+      qs('#chartTableBody')?.classList.toggle('hidden', show);
+    }
+
+    // =========================================================
+    // MODALE DÉTAIL DU MORCEAU
+    // =========================================================
+    function openTrackDetailByUid(uid) {
+      const track = getTrackByUid(uid);
+      if (track) openTrackDetail(track);
+    }
+
+    async function openTrackDetail(track) {
+      const meta = COUNTRY_META[currentRegion] || COUNTRY_META.world;
+      const regionLabel = currentRegion === 'world' ? 'Top 50 Monde (All-Time)' : `Top 10 ${meta.label} (All-Time)`;
+      const mc = qs('#modalContent');
+      const fav = isFavorite(track);
+
+      // Si pas de date de sortie ou lien iTunes, tentative rapide d'enrichissement
+      if (!track.releaseDate || !track.itunesUrl) {
+        const it = await searchItunesTrack(track.title, track.artist, meta.countryCode || 'US');
+        if (it) {
+          if (!track.releaseDate && it.releaseDate) track.releaseDate = it.releaseDate;
+          if (!track.itunesUrl && it.itunesUrl) track.itunesUrl = it.itunesUrl;
+          if (!track.previewUrl && it.previewUrl) track.previewUrl = it.previewUrl;
+        }
+      }
+
+      const externalHref = track.itunesUrl || track.deezerUrl || '#';
+      const externalLabel = track.itunesUrl ? 'Voir sur Apple Music' : 'Voir sur Deezer';
+
+      mc.innerHTML = `
+        <div class="flex items-center gap-4 mb-5">
+          <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 border border-white/[0.1] shadow-lg bg-[#0b0f19]">${renderCover(track)}</div>
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#8b5cf6]/15 text-[#c4b5fd] border border-[#8b5cf6]/30">Rang #${padRank(track.rank || 1)} · ${escHtml(regionLabel)}</span>
+            <h3 class="text-lg font-bold text-white mt-1.5 leading-snug truncate">${escHtml(track.title)}</h3>
+            <p class="text-xs text-slate-400 truncate">${escHtml(track.artist)}</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 bg-[#0b0f19] border border-[#222d47] rounded-xl p-4 text-xs mb-4">
+          <div class="col-span-2">
+            <p class="text-slate-500 text-[10px] uppercase tracking-wider">Album</p>
+            <p class="text-white font-semibold mt-0.5 truncate">${escHtml(track.album || 'Single')}</p>
+          </div>
+          <div>
+            <p class="text-slate-500 text-[10px] uppercase tracking-wider">Date de sortie</p>
+            <p class="text-slate-200 font-semibold mt-0.5">${escHtml(formatReleaseDateLong(track.releaseDate))}</p>
+          </div>
+          <div>
+            <p class="text-slate-500 text-[10px] uppercase tracking-wider">Durée</p>
+            <p class="text-slate-200 font-semibold mt-0.5 tabular-nums">${escHtml(track.duration || '3:30')}</p>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2 pt-2">
+          <button onclick="toggleFavoriteByUid('${escAttr(track.uid)}'); openTrackDetailByUid('${escAttr(track.uid)}');"
+            class="w-full py-2.5 rounded-xl border ${fav ? 'bg-[#ec4899]/15 text-[#f472b6] border-[#ec4899]/40' : 'bg-white/[0.04] hover:bg-white/[0.08] text-white border-white/[0.1]'} font-semibold text-xs flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4 fill-current ${fav ? 'text-[#ec4899]' : 'text-slate-400'}" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span>${fav ? 'Retirer des favoris' : 'Ajouter à mes favoris'}</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="playTrackByUid('${escAttr(track.uid)}'); closeModal();"
+              class="flex-1 py-2.5 rounded-xl hitlyst-play-btn text-white font-bold text-xs flex items-center justify-center gap-2 hover:brightness-110 transition">
+              <span>▶ Écouter l'extrait</span>
+            </button>
+            <a href="${escAttr(externalHref)}" target="_blank" rel="noopener noreferrer"
+              class="flex-1 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+              <span>${escHtml(externalLabel)}</span>
+            </a>
+          </div>
+        </div>`;
+      qs('#detailModal').classList.remove('hidden');
+    }
+
+    function openPrivacyModal() { qs('#privacyModal').classList.remove('hidden'); }
+    function closePrivacyModal() { qs('#privacyModal')?.classList.add('hidden'); }
+    function closeModal() {
+      qs('#detailModal')?.classList.add('hidden');
+      qs('#privacyModal')?.classList.add('hidden');
+      qs('#authModal')?.classList.add('hidden');
+      qs('#accountModal')?.classList.add('hidden');
+    }
+    function closeModalOnBackdrop(e) {
+      if (['detailModal', 'privacyModal', 'authModal', 'accountModal'].includes(e.target.id)) closeModal();
+    }
+
+    // =========================================================
+    // AUTHENTIFICATION, SÉCURITÉ CRYPTOGRAPHIQUE & CONFORMITÉ RGPD
+    // =========================================================
+    const AUTH_USERS_KEY   = 'hl_users_v1';
+    const AUTH_SESSION_KEY = 'hl_session_v1';
+    const AUTH_GUARD_KEY   = 'hl_auth_guard_v1';
+    const SESSION_TTL_MS   = 24 * 60 * 60 * 1000; // 24 heures
+
+    let currentUser      = null;
+    let forgotTargetMail = '';
+
+    // Génération d'un sel aléatoire cryptographique (16 octets = 128 bits)
+    function generateSaltHex(len = 16) {
+      const arr = new Uint8Array(len);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(arr);
+      } else {
+        for (let i = 0; i < len; i++) arr[i] = Math.floor(Math.random() * 256);
+      }
+      return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function bufToHex(buffer) {
+      return Array.from(new Uint8Array(buffer), b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function hexToBuf(hex) {
+      const bytes = new Uint8Array(hex.length / 2);
+      for (let i = 0; i < bytes.length; i++) {
+        bytes[i] = parseInt(hex.substr(i * 2, 2), 16);
+      }
+      return bytes;
+    }
+
+    // Fallback SHA-256 pur JS si crypto.subtle indisponible (avec encodage UTF-8)
+    function sha256Pure(input) {
+      let ascii = unescape(encodeURIComponent(String(input || '')));
+      function rightRotate(v, amount) { return (v >>> amount) | (v << (32 - amount)); }
+      const mathPow = Math.pow, maxWord = mathPow(2, 32), lengthProperty = 'length';
+      let result = '', words = [], asciiBitLength = ascii[lengthProperty] * 8;
+      const hash = [], k = [];
+      let primeCounter = 0;
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += '\x80';
+      while (ascii[lengthProperty] % 64 - 56) ascii += '\x00';
+      for (let i = 0; i < ascii[lengthProperty]; i++) {
+        const j = ascii.charCodeAt(i);
+        if (j >> 8) return '';
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+      words[words[lengthProperty]] = (asciiBitLength);
+      for (let j = 0; j < words[lengthProperty];) {
+        const w = words.slice(j, j += 16), oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] +
+            (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash.unshift((temp1 + temp2) | 0);
+          hash.pop();
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? 0 : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    // Hachage PBKDF2-SHA256 (100 000 itérations) + sel aléatoire
+    async function hashSecret(secret, saltHex) {
+      if (window.crypto && window.crypto.subtle) {
+        try {
+          const enc = new TextEncoder();
+          const keyMaterial = await window.crypto.subtle.importKey(
+            'raw', enc.encode(secret), { name: 'PBKDF2' }, false, ['deriveBits']
+          );
+          const bits = await window.crypto.subtle.deriveBits(
+            { name: 'PBKDF2', salt: hexToBuf(saltHex), iterations: 100000, hash: 'SHA-256' },
+            keyMaterial, 256
+          );
+          return 'pbkdf2$' + bufToHex(bits);
+        } catch(e) {}
+      }
+      // Fallback itératif salé si crypto.subtle est indisponible
+      let h = sha256Pure(saltHex + ':' + secret);
+      for (let i = 0; i < 1000; i++) h = sha256Pure(h + ':' + saltHex);
+      return 'sha256$' + h;
+    }
+
+    function constantTimeEqual(a, b) {
+      if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+      return diff === 0;
+    }
+
+    function getUsersStore() {
+      try { return JSON.parse(localStorage.getItem(AUTH_USERS_KEY) || '[]'); } catch(e) { return []; }
+    }
+
+    function saveUsersStore(users) {
+      localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users));
+    }
+
+    function normalizeEmail(email) {
+      return String(email || '').trim().toLowerCase();
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    }
+
+    function evaluatePasswordStrength(pw) {
+      const checks = {
+        length: (pw || '').length >= 8,
+        lower:  /[a-z]/.test(pw || ''),
+        upper:  /[A-Z]/.test(pw || ''),
+        digit:  /[0-9]/.test(pw || ''),
+        special:/[^A-Za-z0-9]/.test(pw || '')
+      };
+      const score = [checks.length, checks.lower, checks.upper, checks.digit, checks.special].filter(Boolean).length;
+      return { checks, score, valid: score === 5 };
+    }
+
+    function updatePasswordMeter(pw, prefix) {
+      const res = evaluatePasswordStrength(pw);
+      const bars = [1, 2, 3, 4].map(i => qs(`#${prefix}StrengthBar${i}`));
+      const txt  = qs(`#${prefix}StrengthText`);
+      const activeBars = res.score <= 1 ? (pw ? 1 : 0) : res.score <= 2 ? 2 : res.score <= 4 ? 3 : 4;
+      const barColors = ['bg-slate-800', 'bg-rose-500', 'bg-amber-400', 'bg-blue-400', 'bg-emerald-400'];
+
+      bars.forEach((b, idx) => {
+        if (!b) return;
+        b.className = `rounded-full transition-colors ${idx < activeBars ? barColors[activeBars] : 'bg-slate-800'}`;
+      });
+
+      if (txt) {
+        if (!pw) {
+          txt.textContent = 'Exigé : 8+ caractères, majuscule, minuscule, chiffre, caractère spécial.';
+          txt.className = 'text-[10px] text-slate-500';
+        } else if (res.valid) {
+          txt.textContent = 'Mot de passe fort et conforme ✓';
+          txt.className = 'text-[10px] text-emerald-400 font-semibold';
+        } else {
+          const missing = [];
+          if (!res.checks.length) missing.push('8+ car.');
+          if (!res.checks.upper) missing.push('1 majuscule');
+          if (!res.checks.lower) missing.push('1 minuscule');
+          if (!res.checks.digit) missing.push('1 chiffre');
+          if (!res.checks.special) missing.push('1 spécial');
+          txt.textContent = 'Manque : ' + missing.join(', ');
+          txt.className = 'text-[10px] text-amber-400';
+        }
+      }
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const el = qs(`#${inputId}`);
+      if (!el) return;
+      const isHidden = el.type === 'password';
+      el.type = isHidden ? 'text' : 'password';
+      if (btn) btn.classList.toggle('text-[#a78bfa]', isHidden);
+    }
+
+    // Protection anti-brute-force (5 tentatives max -> blocage 30s)
+    function checkRateLimit(scope) {
+      try {
+        const guards = JSON.parse(localStorage.getItem(AUTH_GUARD_KEY) || '{}');
+        const g = guards[scope];
+        if (g && g.lockedUntil && Date.now() < g.lockedUntil) {
+          return Math.ceil((g.lockedUntil - Date.now()) / 1000);
+        }
+      } catch(e) {}
+      return 0;
+    }
+
+    function recordFailedAttempt(scope) {
+      try {
+        const guards = JSON.parse(localStorage.getItem(AUTH_GUARD_KEY) || '{}');
+        const g = guards[scope] || { count: 0, lockedUntil: 0 };
+        g.count += 1;
+        if (g.count >= 5) {
+          g.lockedUntil = Date.now() + 30000;
+          g.count = 0;
+        }
+        guards[scope] = g;
+        localStorage.setItem(AUTH_GUARD_KEY, JSON.stringify(guards));
+      } catch(e) {}
+    }
+
+    function clearRateLimit(scope) {
+      try {
+        const guards = JSON.parse(localStorage.getItem(AUTH_GUARD_KEY) || '{}');
+        delete guards[scope];
+        localStorage.setItem(AUTH_GUARD_KEY, JSON.stringify(guards));
+      } catch(e) {}
+    }
+
+    function initAuth() {
+      try {
+        const sess = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || 'null');
+        if (sess && sess.userId && sess.expiresAt > Date.now()) {
+          const user = getUsersStore().find(u => u.id === sess.userId);
+          if (user) {
+            currentUser = user;
+          } else {
+            localStorage.removeItem(AUTH_SESSION_KEY);
+          }
+        } else if (sess) {
+          localStorage.removeItem(AUTH_SESSION_KEY);
+        }
+      } catch(e) {
+        currentUser = null;
+      }
+      updateAuthHeaderUI();
+    }
+
+    function updateAuthHeaderUI() {
+      const btn = qs('#authHeaderBtn');
+      const avatar = qs('#authHeaderAvatar');
+      const label = qs('#authHeaderLabel');
+      const mBtn = qs('#m-nav-compte');
+
+      if (currentUser) {
+        const initial = (currentUser.pseudo || 'U').trim().charAt(0).toUpperCase();
+        if (avatar) {
+          avatar.textContent = initial;
+          avatar.className = 'w-5 h-5 rounded-full hitlyst-gradient-bg text-white flex items-center justify-center text-[10px] font-extrabold';
+        }
+        if (label) label.textContent = currentUser.pseudo;
+        if (btn) btn.title = `Connecté en tant que ${currentUser.pseudo} (Mon Compte & RGPD)`;
+        if (mBtn) {
+          mBtn.textContent = currentUser.pseudo;
+          mBtn.className = 'text-[#a78bfa] font-semibold py-1 truncate max-w-[80px]';
+        }
+      } else {
+        if (avatar) {
+          avatar.innerHTML = '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+          avatar.className = 'w-5 h-5 rounded-full bg-[#8b5cf6]/25 text-[#c4b5fd] flex items-center justify-center text-[10px] font-bold';
+        }
+        if (label) label.textContent = 'Connexion';
+        if (btn) btn.title = 'Se connecter ou créer un compte';
+        if (mBtn) {
+          mBtn.textContent = 'Compte';
+          mBtn.className = 'text-slate-400 py-1';
+        }
+      }
+    }
+
+    function handleAuthHeaderClick() {
+      if (currentUser) openAccountModal();
+      else openAuthModal('login');
+    }
+
+    function openAuthModal(mode = 'login') {
+      closeModal();
+      switchAuthMode(mode);
+      qs('#authModal').classList.remove('hidden');
+    }
+
+    function switchAuthMode(mode) {
+      const loginForm = qs('#authLoginForm');
+      const regForm   = qs('#authRegisterForm');
+      const forgotBox = qs('#authForgotContainer');
+      const tabsHdr   = qs('#authTabsHeader');
+      const tLogin    = qs('#authTabLoginBtn');
+      const tReg      = qs('#authTabRegisterBtn');
+
+      ['#loginErrorMsg', '#regErrorMsg', '#forgotStep1Error', '#forgotStep2Error'].forEach(id => {
+        const el = qs(id);
+        if (el) { el.classList.add('hidden'); el.textContent = ''; }
+      });
+
+      if (mode === 'forgot') {
+        tabsHdr.classList.add('hidden');
+        loginForm.classList.add('hidden');
+        regForm.classList.add('hidden');
+        forgotBox.classList.remove('hidden');
+        qs('#forgotStep1Form').classList.remove('hidden');
+        qs('#forgotStep2Form').classList.add('hidden');
+        forgotTargetMail = '';
+        return;
+      }
+
+      tabsHdr.classList.remove('hidden');
+      forgotBox.classList.add('hidden');
+
+      if (mode === 'register') {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        tLogin.className = 'flex-1 py-2 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white';
+        tReg.className   = 'flex-1 py-2 rounded-lg text-xs font-bold transition bg-[#8b5cf6] text-white';
+      } else {
+        regForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+        tLogin.className = 'flex-1 py-2 rounded-lg text-xs font-bold transition bg-[#8b5cf6] text-white';
+        tReg.className   = 'flex-1 py-2 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white';
+      }
+    }
+
+    function showAuthError(elId, msg) {
+      const el = qs(`#${elId}`);
+      if (el) {
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+    }
+
+    function mergeGuestFavoritesIntoUser(userId) {
+      try {
+        const guestRaw = localStorage.getItem('hl_favorites_v2');
+        if (!guestRaw) return;
+        const guestFavs = JSON.parse(guestRaw);
+        if (!Array.isArray(guestFavs) || !guestFavs.length) return;
+        const userKey = `hl_favorites_user_${userId}`;
+        const userFavs = JSON.parse(localStorage.getItem(userKey) || '[]');
+        let added = 0;
+        guestFavs.forEach(gf => {
+          const k = getTrackKey(gf);
+          if (!userFavs.some(uf => getTrackKey(uf) === k)) {
+            userFavs.push(gf);
+            added++;
+          }
+        });
+        if (added > 0) {
+          localStorage.setItem(userKey, JSON.stringify(userFavs));
+        }
+      } catch(e) {}
+    }
+
+    function startUserSession(user) {
+      currentUser = user;
+      localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({
+        userId: user.id,
+        loggedInAt: Date.now(),
+        expiresAt: Date.now() + SESSION_TTL_MS
+      }));
+      mergeGuestFavoritesIntoUser(user.id);
+      updateAuthHeaderUI();
+      loadFavorites();
+      renderAll();
+      renderFavorites();
+    }
+
+    async function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const pseudo  = (qs('#regPseudo').value || '').trim();
+      const email   = normalizeEmail(qs('#regEmail').value);
+      const pw      = qs('#regPassword').value || '';
+      const pwConf  = qs('#regPasswordConfirm').value || '';
+      const secQ    = qs('#regSecQuestion').value || '';
+      const secAns  = (qs('#regSecAnswer').value || '').trim().toLowerCase();
+      const consent = qs('#regRgpdConsent').checked;
+
+      if (pseudo.length < 2 || pseudo.length > 30) {
+        return showAuthError('regErrorMsg', 'Le pseudonyme doit contenir entre 2 et 30 caractères.');
+      }
+      if (!isValidEmail(email)) {
+        return showAuthError('regErrorMsg', 'Veuillez saisir une adresse email valide.');
+      }
+      if (!evaluatePasswordStrength(pw).valid) {
+        return showAuthError('regErrorMsg', 'Le mot de passe doit contenir au moins 8 caractères, 1 majuscule, 1 minuscule, 1 chiffre et 1 caractère spécial.');
+      }
+      if (pw !== pwConf) {
+        return showAuthError('regErrorMsg', 'Les deux mots de passe ne correspondent pas.');
+      }
+      if (secAns.length < 2) {
+        return showAuthError('regErrorMsg', 'Veuillez saisir une réponse secrète d\'au moins 2 caractères.');
+      }
+      if (!consent) {
+        return showAuthError('regErrorMsg', 'Votre consentement explicite RGPD est obligatoire pour créer un compte.');
+      }
+
+      const users = getUsersStore();
+      if (users.some(u => normalizeEmail(u.email) === email)) {
+        return showAuthError('regErrorMsg', 'Un compte existe déjà avec cette adresse email.');
+      }
+
+      const pwSalt  = generateSaltHex(16);
+      const secSalt = generateSaltHex(16);
+      const [pwHash, secHash] = await Promise.all([
+        hashSecret(pw, pwSalt),
+        hashSecret(secAns, secSalt)
+      ]);
+
+      const nowIso = new Date().toISOString();
+      const newUser = {
+        id: 'usr_' + generateSaltHex(8),
+        pseudo,
+        email,
+        passwordSalt: pwSalt,
+        passwordHash: pwHash,
+        securityQuestion: secQ,
+        securityAnswerSalt: secSalt,
+        securityAnswerHash: secHash,
+        rgpdConsent: true,
+        rgpdConsentDate: nowIso,
+        createdAt: nowIso
+      };
+
+      users.push(newUser);
+      saveUsersStore(users);
+      qs('#authRegisterForm').reset();
+      updatePasswordMeter('', 'reg');
+
+      startUserSession(newUser);
+      closeModal();
+      toast(`Compte créé ! Bienvenue ${newUser.pseudo} ✓`, 'success');
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const waitSec = checkRateLimit('login');
+      if (waitSec > 0) {
+        return showAuthError('loginErrorMsg', `Trop de tentatives échouées. Réessayez dans ${waitSec} s.`);
+      }
+
+      const email = normalizeEmail(qs('#loginEmail').value);
+      const pw    = qs('#loginPassword').value || '';
+
+      if (!isValidEmail(email) || !pw) {
+        return showAuthError('loginErrorMsg', 'Veuillez renseigner votre email et votre mot de passe.');
+      }
+
+      const users = getUsersStore();
+      const user  = users.find(u => normalizeEmail(u.email) === email);
+
+      if (!user) {
+        recordFailedAttempt('login');
+        return showAuthError('loginErrorMsg', 'Identifiants incorrects.');
+      }
+
+      const candidateHash = await hashSecret(pw, user.passwordSalt);
+      if (!constantTimeEqual(candidateHash, user.passwordHash)) {
+        recordFailedAttempt('login');
+        const lockSec = checkRateLimit('login');
+        if (lockSec > 0) {
+          return showAuthError('loginErrorMsg', `Trop de tentatives échouées. Compte bloqué pendant ${lockSec} s.`);
+        }
+        return showAuthError('loginErrorMsg', 'Identifiants incorrects.');
+      }
+
+      clearRateLimit('login');
+      qs('#authLoginForm').reset();
+      startUserSession(user);
+      closeModal();
+      toast(`Connexion réussie. Bonjour ${user.pseudo} !`, 'success');
+    }
+
+    function handleForgotStep1(e) {
+      e.preventDefault();
+      const waitSec = checkRateLimit('forgot');
+      if (waitSec > 0) {
+        return showAuthError('forgotStep1Error', `Trop de tentatives. Réessayez dans ${waitSec} s.`);
+      }
+
+      const email = normalizeEmail(qs('#forgotEmail').value);
+      if (!isValidEmail(email)) {
+        return showAuthError('forgotStep1Error', 'Adresse email invalide.');
+      }
+
+      const user = getUsersStore().find(u => normalizeEmail(u.email) === email);
+      if (!user) {
+        recordFailedAttempt('forgot');
+        return showAuthError('forgotStep1Error', 'Aucun compte associé à cette adresse email sur cet appareil.');
+      }
+
+      forgotTargetMail = email;
+      qs('#forgotStep1Error').classList.add('hidden');
+      qs('#forgotStep1Form').classList.add('hidden');
+      qs('#forgotStep2Form').classList.remove('hidden');
+      qs('#forgotQuestionText').textContent = user.securityQuestion;
+    }
+
+    async function handleForgotStep2(e) {
+      e.preventDefault();
+      const waitSec = checkRateLimit('forgot');
+      if (waitSec > 0) {
+        return showAuthError('forgotStep2Error', `Trop de tentatives. Réessayez dans ${waitSec} s.`);
+      }
+
+      const ans    = (qs('#forgotAnswer').value || '').trim().toLowerCase();
+      const newPw  = qs('#forgotNewPassword').value || '';
+      const confPw = qs('#forgotNewPasswordConfirm').value || '';
+
+      if (!evaluatePasswordStrength(newPw).valid) {
+        return showAuthError('forgotStep2Error', 'Le nouveau mot de passe ne respecte pas les critères de sécurité.');
+      }
+      if (newPw !== confPw) {
+        return showAuthError('forgotStep2Error', 'Les deux mots de passe ne correspondent pas.');
+      }
+
+      const users = getUsersStore();
+      const idx = users.findIndex(u => normalizeEmail(u.email) === forgotTargetMail);
+      if (idx === -1) {
+        return showAuthError('forgotStep2Error', 'Compte introuvable.');
+      }
+
+      const user = users[idx];
+      const candidateAnsHash = await hashSecret(ans, user.securityAnswerSalt);
+      if (!constantTimeEqual(candidateAnsHash, user.securityAnswerHash)) {
+        recordFailedAttempt('forgot');
+        return showAuthError('forgotStep2Error', 'Réponse secrète incorrecte.');
+      }
+
+      clearRateLimit('forgot');
+      const newSalt = generateSaltHex(16);
+      const newHash = await hashSecret(newPw, newSalt);
+      users[idx].passwordSalt = newSalt;
+      users[idx].passwordHash = newHash;
+      saveUsersStore(users);
+
+      qs('#forgotStep1Form').reset();
+      qs('#forgotStep2Form').reset();
+      updatePasswordMeter('', 'forgot');
+      switchAuthMode('login');
+      qs('#loginEmail').value = forgotTargetMail;
+      toast('Mot de passe réinitialisé avec succès ✓', 'success');
+    }
+
+    function openAccountModal() {
+      if (!currentUser) { openAuthModal('login'); return; }
+      const body = qs('#accountModalBody');
+      const createdDate = new Date(currentUser.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+      const initial = (currentUser.pseudo || 'U').trim().charAt(0).toUpperCase();
+
+      body.innerHTML = `
+        <div class="flex items-center gap-3.5 mb-5">
+          <div class="w-12 h-12 rounded-2xl hitlyst-gradient-bg flex items-center justify-center text-white text-lg font-extrabold shrink-0">${escHtml(initial)}</div>
+          <div class="min-w-0">
+            <h3 class="text-base font-bold text-white truncate">${escHtml(currentUser.pseudo)}</h3>
+            <p class="text-xs text-slate-400 truncate">${escHtml(currentUser.email)}</p>
+            <span class="inline-block mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Consentement RGPD actif · Inscrit le ${escHtml(createdDate)}</span>
+          </div>
+        </div>
+
+        <form onsubmit="handleProfileUpdate(event)" class="bg-[#0b0f19] border border-[#222d47] rounded-xl p-4 space-y-3 mb-4">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-[#a78bfa]">Rectification & Sécurité (Art. 16 RGPD)</p>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">Modifier le pseudonyme</label>
+            <input id="accEditPseudo" type="text" required minlength="2" maxlength="30" value="${escAttr(currentUser.pseudo)}"
+              class="w-full bg-[#131a2b] border border-[#222d47] rounded-lg px-3 py-2 text-xs text-white focus:border-[#8b5cf6] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">Mot de passe actuel (pour changer de mot de passe)</label>
+            <input id="accCurrentPw" type="password" placeholder="Laissez vide pour garder l'actuel"
+              class="w-full bg-[#131a2b] border border-[#222d47] rounded-lg px-3 py-2 text-xs text-white placeholder-slate-600 focus:border-[#8b5cf6] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">Nouveau mot de passe fort (optionnel)</label>
+            <input id="accNewPw" type="password" placeholder="Min. 8 car., Maj, min, chiffre, spécial"
+              class="w-full bg-[#131a2b] border border-[#222d47] rounded-lg px-3 py-2 text-xs text-white placeholder-slate-600 focus:border-[#8b5cf6] focus:outline-none" />
+          </div>
+          <p id="accEditError" class="hidden text-[11px] text-rose-400"></p>
+          <button type="submit" class="w-full py-2 rounded-lg bg-[#8b5cf6] hover:bg-[#7c3aed] text-white font-bold text-xs transition">
+            Enregistrer les modifications
+          </button>
+        </form>
+
+        <div class="bg-[#0b0f19] border border-[#222d47] rounded-xl p-4 space-y-2.5 mb-4">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Vos droits RGPD (Art. 15, 17 & 20)</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button type="button" onclick="exportUserDataRGPD()" class="flex-1 py-2 px-3 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-white text-xs font-semibold transition">
+              📥 Exporter mes données (JSON)
+            </button>
+            <button type="button" onclick="openPrivacyModal()" class="py-2 px-3 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-slate-300 text-xs font-medium transition">
+              Notice RGPD
+            </button>
+          </div>
+          <div class="pt-2 border-t border-[#222d47] space-y-2">
+            <button type="button" onclick="toggleDeleteConfirmBox()" class="w-full py-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-semibold transition">
+              🗑 Supprimer définitivement mon compte (Droit à l'oubli)
+            </button>
+            <form id="deleteAccountConfirmBox" onsubmit="deleteAccountRGPD(event)" class="hidden bg-[#131a2b] border border-rose-500/40 rounded-lg p-3 space-y-2">
+              <p class="text-[11px] text-rose-300">Confirmez avec votre mot de passe pour supprimer définitivement votre compte et vos favoris :</p>
+              <input id="delAccPassword" type="password" required placeholder="Votre mot de passe"
+                class="w-full bg-[#0b0f19] border border-[#222d47] rounded-lg px-3 py-2 text-xs text-white focus:border-rose-500 focus:outline-none" />
+              <p id="delAccError" class="hidden text-[11px] text-rose-400"></p>
+              <div class="flex gap-2">
+                <button type="button" onclick="toggleDeleteConfirmBox()" class="flex-1 py-1.5 rounded-lg bg-white/[0.06] text-slate-300 text-xs">Annuler</button>
+                <button type="submit" class="flex-1 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs">Confirmer la suppression</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <button type="button" onclick="logoutUser()" class="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-slate-200 font-semibold text-xs transition">
+          Se déconnecter
+        </button>
+      `;
+      qs('#accountModal').classList.remove('hidden');
+    }
+
+    async function handleProfileUpdate(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const errEl = qs('#accEditError');
+      errEl.classList.add('hidden');
+
+      const newPseudo = (qs('#accEditPseudo').value || '').trim();
+      const curPw = qs('#accCurrentPw').value || '';
+      const newPw = qs('#accNewPw').value || '';
+
+      if (newPseudo.length < 2 || newPseudo.length > 30) {
+        errEl.textContent = 'Le pseudonyme doit contenir entre 2 et 30 caractères.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const users = getUsersStore();
+      const idx = users.findIndex(u => u.id === currentUser.id);
+      if (idx === -1) return;
+
+      if (newPw) {
+        if (!curPw) {
+          errEl.textContent = 'Veuillez saisir votre mot de passe actuel pour le modifier.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const curHash = await hashSecret(curPw, users[idx].passwordSalt);
+        if (!constantTimeEqual(curHash, users[idx].passwordHash)) {
+          errEl.textContent = 'Mot de passe actuel incorrect.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (!evaluatePasswordStrength(newPw).valid) {
+          errEl.textContent = 'Nouveau mot de passe trop faible (8+ car., Maj, min, chiffre, spécial).';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const salt = generateSaltHex(16);
+        users[idx].passwordSalt = salt;
+        users[idx].passwordHash = await hashSecret(newPw, salt);
+      }
+
+      users[idx].pseudo = newPseudo;
+      saveUsersStore(users);
+      currentUser = users[idx];
+      updateAuthHeaderUI();
+      closeModal();
+      toast('Profil mis à jour ✓', 'success');
+    }
+
+    function exportUserDataRGPD() {
+      if (!currentUser) return;
+      const payload = {
+        exportDate: new Date().toISOString(),
+        rgpdNotice: 'Export personnel conforme aux articles 15 et 20 du RGPD',
+        compte: {
+          id: currentUser.id,
+          pseudo: currentUser.pseudo,
+          email: currentUser.email,
+          createdAt: currentUser.createdAt,
+          rgpdConsent: currentUser.rgpdConsent,
+          rgpdConsentDate: currentUser.rgpdConsentDate,
+          securityQuestion: currentUser.securityQuestion
+        },
+        favoris: favorites.map(f => ({
+          title: f.title,
+          artist: f.artist,
+          album: f.album,
+          releaseDate: f.releaseDate,
+          duration: f.duration
+        }))
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `hitlyst-mes-donnees-${currentUser.pseudo.toLowerCase().replace(/[^a-z0-9]/g, '_')}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast('Export RGPD téléchargé ✓', 'success');
+    }
+
+    function toggleDeleteConfirmBox() {
+      const box = qs('#deleteAccountConfirmBox');
+      if (!box) return;
+      box.classList.toggle('hidden');
+      const err = qs('#delAccError');
+      if (err) { err.classList.add('hidden'); err.textContent = ''; }
+      if (!box.classList.contains('hidden')) qs('#delAccPassword')?.focus();
+    }
+
+    async function deleteAccountRGPD(e) {
+      if (e) e.preventDefault();
+      if (!currentUser) return;
+      const pwd = qs('#delAccPassword')?.value || '';
+      const errEl = qs('#delAccError');
+
+      const hash = await hashSecret(pwd, currentUser.passwordSalt);
+      if (!constantTimeEqual(hash, currentUser.passwordHash)) {
+        if (errEl) {
+          errEl.textContent = 'Mot de passe incorrect. Suppression annulée.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const deletedId = currentUser.id;
+      const users = getUsersStore().filter(u => u.id !== deletedId);
+      saveUsersStore(users);
+      localStorage.removeItem(`hl_favorites_user_${deletedId}`);
+      localStorage.removeItem(`hl_unseen_fav_user_${deletedId}`);
+      localStorage.removeItem(AUTH_SESSION_KEY);
+
+      currentUser = null;
+      updateAuthHeaderUI();
+      loadFavorites();
+      renderAll();
+      renderFavorites();
+      closeModal();
+      toast('Compte et données supprimés définitivement (RGPD).', 'info');
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem(AUTH_SESSION_KEY);
+      updateAuthHeaderUI();
+      loadFavorites();
+      renderAll();
+      renderFavorites();
+      closeModal();
+      toast('Vous êtes déconnecté.', 'info');
+    }
+
+    // =========================================================
+    // UTILITAIRES DOM & TOASTS
+    // =========================================================
+    function qs(sel)  { return document.querySelector(sel); }
+    function qsa(sel) { return document.querySelectorAll(sel); }
+
+    function toast(msg, type = 'info') {
+      const c = qs('#toastContainer');
+      if (!c) return;
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xl border flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0 ${
+        type === 'success' ? 'bg-[#8b5cf6] text-white border-transparent' :
+        type === 'error'   ? 'bg-rose-500 text-white border-transparent' :
+        'bg-[#1a2338] text-white border-[#222d47]'
+      }`;
+      el.innerHTML = `<span>${type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ'}</span><span>${escHtml(msg)}</span>`;
+      c.appendChild(el);
+      requestAnimationFrame(() => { el.classList.remove('translate-y-2', 'opacity-0'); });
+      setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    document.addEventListener('click', (e) => {
+      const container = qs('#countryDropdownContainer');
+      if (container && !container.contains(e.target)) closeDropdown();
+    });
+
+    // =========================================================
+    // INITIALISATION
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      setupAudio();
+      loadReleaseCache();
+      initAuth();
+      loadFavorites();
+      await selectRegion('world');
+    });
+  </script>
+</body>
+</html>
