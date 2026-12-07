@@ -1,0 +1,39 @@
+header {
+    /* background-color: #1D2635; */
+    background-color: #16192d;
+    position: relative;
+    color: #9D2FE0;
+}
+header img{
+    height : 100%;
+    width: auto;
+    display: block;
+    margin-left : 30%;
+}
+.container-header {
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    /* transform: translate(-50%, -50%);
+    text-align: center;
+    color: #ffffff;  */
+}
+.navCoulLyst{
+    background-color: #16192d;
+    flood-color: #16192d;
+    color: #FC2583;
+}
+.navCoulLyst a{
+    color: #FC2583;
+}
+.navCoulLyst a:hover{
+    color : #FF8147;
+}
+.navCoulLyst li{
+    color: #FC2583;
+}
+footer{
+    background-color: #16192d;
+    flood-color: #16192d;
+}
+
