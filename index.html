@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Hitlyst – Le monde écoute. On classe.</title>
+        <meta name="claude:search" content="Page d’accueil de Hitlyst, un site de classement musical : Top 50 mondial et Top 10 de cinq pays (France, Allemagne, États-Unis, Espagne, Italie), mis à jour chaque jour. Fond bleu nuit et dégradé rose, violet, orange inspirés du logo. Ressemble à une page de charts musicaux.">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+
+    <body>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <defs>
+                <symbol id="ar" viewBox="0 0 24 24">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                </symbol>
+                <symbol id="tr" viewBox="0 0 24 24">
+                    <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
+                </symbol>
+                <symbol id="pl" viewBox="0 0 24 24">
+                    <path d="M8 5l11 7-11 7z" />
+                </symbol>
+                <symbol id="se" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M21 21l-5-5" />
+                </symbol>
+                <symbol id="us" viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 21c1-4 4-6 8-6s7 2 8 6" />
+                </symbol>
+                <symbol id="bk" viewBox="0 0 24 24">
+                    <path d="M6 3h12v18l-6-4-6 4z" />
+                </symbol>
+                <symbol id="sp" viewBox="0 0 24 24">
+                    <path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" />
+                </symbol>
+                <linearGradient id="lg" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0" stop-color="#2F80FF" />
+                    <stop offset=".5" stop-color="#9B30E0" />
+                    <stop offset="1" stop-color="#FF2E93" />
+                </linearGradient>
+                <symbol id="lo" viewBox="0 0 40 40">
+                    <rect x="3" y="22" width="8" height="15" rx="2" fill="#2F80FF" />
+                    <rect x="15" y="13" width="8" height="24" rx="2" fill="#9B30E0" />
+                    <rect x="27" y="4" width="8" height="33" rx="2" fill="#FF2E93" />
+                    <path d="M31 1l5 6h-10z" fill="#FF8A4C" />
+                </symbol>
+            </defs>
+        </svg>
+
+        <header>
+            <div class="w">
+                <a class="logo" href="#top" aria-label="Hitlyst, accueil"><svg>
+                        <use href="#lo" />
+                    </svg><span>Hit<span class="gt">Lyst</span></span></a>
+                <nav aria-label="Navigation principale"><a href="#top50">Top 50 mondial</a><a href="#pays">Tops par pays</a><a href="#methodo">Méthodologie</a></nav>
+                <div class="hr"><svg class="i" style="width:20px;height:20px" role="img" aria-label="Rechercher">
+                        <use href="#se" />
+                    </svg><a class="btn dark" href="#"><svg class="i">
+                            <use href="#us" />
+                        </svg><span>Mon compte</span></a></div>
+            </div>
+        </header>
+
+        <main id="top">
+            <section class="w hero">
+                <div>
+                    <div class="chip"><b><svg class="i" style="width:14px;height:14px">
+                                <use href="#sp" />
+                            </svg></b>LES TITRES LES PLUS ÉCOUTÉS</div>
+                    <h1>Le monde écoute. <span class="it gt">On classe.</span></h1>
+                    <p class="lead">Le classement musical qui suit le rythme réel des écoutes. Un Top 50 mondial et les Top 10 de cinq pays, mis à jour chaque jour.</p>
+                    <div class="cta"><a class="btn pri" href="#top50">Voir le Top 50 mondial <svg class="i">
+                                <use href="#ar" />
+                            </svg></a><a class="btn ghost" href="#pays"><b><svg class="i">
+                                    <use href="#tr" />
+                                </svg></b>Explorer par pays</a></div>
+                    <div class="stats">
+                        <div><b>50</b><span>TITRES MONDIAUX</span></div>
+                        <div><b>5</b><span>PAYS SUIVIS</span></div>
+                        <div><b>24h</b><span>ENTRE CHAQUE MISE À JOUR</span></div>
+                    </div>
+                </div>
+                <div class="vis">
+                    <div class="blob" aria-hidden="true"></div>
+                    <div class="chart">
+                        <small>GLOBAL CHART</small>
+                        <h3>Top 50 mondial</h3>
+                        <button class="bm" aria-label="Enregistrer"><svg class="i" style="width:16px;height:16px">
+                                <use href="#bk" />
+                            </svg></button>
+                        <div class="tabs" role="tablist"><button>Aujourd’hui</button><button class="on">7 jours</button><button>30 jours</button></div>
+                        <div class="row"><span class="n">01</span><span class="cv" style="background:radial-gradient(circle at 50% 55%,#c6ff3d 0 6%,transparent 8%),linear-gradient(#050816,#0b2a5b)"></span><span><strong>Neon Tide</strong><em>Mira Vale</em></span><span class="s">48,2 M <span class="up">+2</span></span><svg class="i" style="width:10px;color:var(--mut)">
+                                <use href="#pl" />
+                            </svg></div>
+                        <div class="row"><span class="n">02</span><span class="cv" style="background:linear-gradient(135deg,#5b2bd6,#b34bff)"></span><span><strong>Afterglow</strong><em>Léo Nine</em></span><span class="s">41,7 M <span class="up">–</span></span><svg class="i" style="width:10px;color:var(--mut)">
+                                <use href="#pl" />
+                            </svg></div>
+                        <div class="row"><span class="n">03</span><span class="cv" style="background:repeating-linear-gradient(45deg,#FF8A4C 0 6px,#e0522e 6px 8px)"></span><span><strong>Sans retour</strong><em>Solal</em></span><span class="s">38,9 M <span class="up">+5</span></span><svg class="i" style="width:10px;color:var(--mut)">
+                                <use href="#pl" />
+                            </svg></div>
+                        <div class="row"><span class="n">04</span><span class="cv" style="background:linear-gradient(135deg,#f2f2f2 50%,#333 50%)"></span><span><strong>Velvet Rooms</strong><em>Nora M.</em></span><span class="s">35,1 M <span class="dn">−1</span></span><svg class="i" style="width:10px;color:var(--mut)">
+                                <use href="#pl" />
+                            </svg></div>
+                        <div class="row" style="border:0"><span class="n">05</span><span class="cv" style="background:radial-gradient(circle at 50% 60%,#fff 0 4%,transparent 5%),linear-gradient(#0b2a5b,#1d6bd6)"></span><span><strong>Mirage FM</strong><em>Astra Club</em></span><span class="s">32,6 M <span class="up">+1</span></span><svg class="i" style="width:10px;color:var(--mut)">
+                                <use href="#pl" />
+                            </svg></div>
+                        <a class="more" href="#top50">Afficher les 50 titres <svg class="i">
+                                <use href="#ar" />
+                            </svg></a>
+                    </div>
+                    <div class="fl f1"><svg class="i">
+                            <use href="#tr" />
+                        </svg>Live chart</div>
+                    <div class="fl f2"><b id="compteur" data-cible="166400000">166 M</b>écoutes cumulées</div>
+                </div>
+            </section>
+
+            <section class="top" id="top50">
+                <div class="w">
+                    <div class="sh">
+                        <div><small>CLASSEMENT DE RÉFÉRENCE</small>
+                            <h2>Les 50 titres <span class="it gt">les plus écoutés.</span></h2>
+                        </div>
+                        <p>Un classement unique calculé à partir du volume d’écoutes mondial. Les positions évoluent chaque jour selon les performances réelles de chaque titre.</p>
+                    </div>
+                    <div class="feat">
+                        <div class="no1"><span class="r">01</span><span class="cv" style="background:radial-gradient(circle at 50% 58%,#c6ff3d 0 7%,transparent 9%),linear-gradient(#050816,#0b2a5b)"></span>
+                            <div><small>N°1 MONDIAL</small>
+                                <h3>Neon Tide</h3><span style="font-size:12px;opacity:.85">Mira Vale</span>
+                            </div>
+                            <div class="st"><b>48,2 M</b><span>écoutes sur 7 jours</span><button class="pl" aria-label="Lire Neon Tide"><svg class="i" style="width:14px">
+                                        <use href="#pl" />
+                                    </svg></button></div>
+                        </div>
+                        <div class="side">
+                            <div class="sc">
+                                <div><small>ENTRÉE DE LA SEMAINE</small><b>#08</b><span>Midnight Call — Eden Park</span></div>
+                                <div><small>PLUS FORTE PROGRESSION</small><b>+17</b><span>Luna Roja — Alba</span></div>
+                            </div><a class="park" href="#">Parcourir le Top 50 <svg class="i">
+                                    <use href="#ar" />
+                                </svg></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pays" id="pays">
+                <div class="w">
+                    <div class="sh">
+                        <div><small>AU PLUS PRÈS DES SCÈNES LOCALES</small>
+                            <h2>Le Top 10, <span class="it gt">pays par pays.</span></h2>
+                        </div>
+                        <p>Cinq marchés, cinq classements distincts, un même indicateur : le nombre d’écoutes.</p>
+                    </div>
+                    <div class="tb" id="tb"><button class="on" data-c="0"><b>FR</b>France</button><button data-c="1"><b>DE</b>Allemagne</button><button data-c="2"><b>US</b>États-Unis</button><button data-c="3"><b>ES</b>Espagne</button><button data-c="4"><b>IT</b>Italie</button></div>
+                    <div class="cards" id="cards">
+                        <a href="#" class="pc c1 on"><span class="k">01</span><span class="c">FR</span><i></i><i></i><i></i><small>Top 10 · France</small>
+                            <h4>Sans retour</h4>
+                            <p>Solal</p>
+                            <div>8,4 M écoutes<b><svg class="i" style="width:14px">
+                                        <use href="#ar" />
+                                    </svg></b></div>
+                        </a>
+                        <a href="#" class="pc c2"><span class="k">02</span><span class="c">DE</span><i></i><i></i><i></i><small>Top 10 · Allemagne</small>
+                            <h4>Unter Strom</h4>
+                            <p>Kraftwerk 9</p>
+                            <div>7,9 M écoutes<b><svg class="i" style="width:14px">
+                                        <use href="#ar" />
+                                    </svg></b></div>
+                        </a>
+                        <a href="#" class="pc c3"><span class="k">03</span><span class="c">US</span><i></i><i></i><i></i><small>Top 10 · États-Unis</small>
+                            <h4>Neon Tide</h4>
+                            <p>Mira Vale</p>
+                            <div>21,6 M écoutes<b><svg class="i" style="width:14px">
+                                        <use href="#ar" />
+                                    </svg></b></div>
+                        </a>
+                        <a href="#" class="pc c4"><span class="k">04</span><span class="c">ES</span><i></i><i></i><i></i><small>Top 10 · Espagne</small>
+                            <h4>Luna Roja</h4>
+                            <p>Alba</p>
+                            <div>6,8 M écoutes<b><svg class="i" style="width:14px">
+                                        <use href="#ar" />
+                                    </svg></b></div>
+                        </a>
+                        <a href="#" class="pc c5"><span class="k">05</span><span class="c">IT</span><i></i><i></i><i></i><small>Top 10 · Italie</small>
+                            <h4>Senza Fine</h4>
+                            <p>Luce</p>
+                            <div>5,7 M écoutes<b><svg class="i" style="width:14px">
+                                        <use href="#ar" />
+                                    </svg></b></div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="meth" id="methodo">
+                <div class="w">
+                    <div><small>DES CHIFFRES, PAS DES OPINIONS</small>
+                        <h2>Un classement fondé <span class="it">sur les écoutes.</span></h2>
+                    </div>
+                    <div>
+                        <p>Hitlyst agrège les volumes d’écoute, déduplique les activités suspectes et actualise les positions quotidiennement pour refléter ce que le public écoute réellement.</p><a class="btn" href="#top50">Découvrir le classement <svg class="i">
+                                <use href="#ar" />
+                            </svg></a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="w">
+                <a class="logo" href="#top"><svg>
+                        <use href="#lo" />
+                    </svg><span>Hit<span class="gt">Lyst</span></span></a>
+                <q>Le pouls de la musique, classement après classement.</q>
+                <nav aria-label="Pied de page"><a href="#top50">Top 50 mondial</a><a href="#pays">Tops par pays</a><a href="#methodo">Méthodologie</a></nav>
+                <small>© 2025 Hitlyst</small>
+            </div>
+        </footer>
+
+        <script src="js/main.js"></script>
+    </body>
+
+</html>
